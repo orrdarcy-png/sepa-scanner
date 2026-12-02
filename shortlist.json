@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:42:58Z",
+ "generated": "2026-12-02T17:02:04Z",
  "stocks": [
   {
    "code": "R",
@@ -8,11 +8,11 @@
    "industry": "Cargo Ground Transportation",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 296.165,
+   "price": 298.89,
    "pivot": 288.6104,
-   "dist_pivot": 2.6,
+   "dist_pivot": 3.6,
    "rs": 92,
-   "score": 62,
+   "score": 63,
    "stage": "2",
    "base_no": 6,
    "warnings": [
@@ -28,7 +28,7 @@
     "edge": false
    },
    "gap": {
-    "days_ago": 27,
+    "days_ago": 28,
     "pct": 4.4,
     "vol_mult": 2.3,
     "held": true
@@ -80,7 +80,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-10, 71 days away"
+      "finding": "Next results 2027-02-10, 70 days away"
      },
      {
       "check": "Filings",
@@ -94,28 +94,26 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "footprint": "4W 9/5 2T",
    "next_earnings": "2027-02-10",
    "priority": 1
   },
   {
-   "code": "KNTK",
-   "symbol": "KNTK",
-   "name": "Kinetik Holdings, Inc.",
-   "industry": "Oil & Gas Storage & Transportation",
+   "code": "MA",
+   "symbol": "MA",
+   "name": "Mastercard",
+   "industry": "Transaction & Payment Processing Services",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 58.6,
-   "pivot": 56.13,
-   "dist_pivot": 4.4,
-   "rs": 91,
-   "score": 61,
+   "price": 673.58,
+   "pivot": 669.26,
+   "dist_pivot": 0.6,
+   "rs": 86,
+   "score": 57,
    "stage": "2",
-   "base_no": 3,
-   "warnings": [
-    "Heaviest volume in 6 months came on a down day recently"
-   ],
+   "base_no": 1,
+   "warnings": [],
    "ff": {
     "data": true,
     "eps": false,
@@ -127,53 +125,53 @@
    },
    "gap": null,
    "buy": {
-    "trigger": 56.13,
-    "max": 58.9365,
+    "trigger": 669.26,
+    "max": 702.723,
     "grade": "B"
    },
    "checks": {
     "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "why": "Earnings and sales aren't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
       "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Feb 2026 +541%, May 2026 +196%, Aug 2026 -70%, Nov 2026 +19%"
+      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Jan 2026 +25%, Apr 2026 +23%, Jul 2026 +21%, Oct 2026 +21%"
      },
      {
       "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +23%"
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +14%"
      },
      {
       "check": "Margins and Code 33",
       "result": "PASS",
-      "finding": "Expanding. Net margin 8.9% in Sep 2026 vs 3.4% in Sep 2025"
+      "finding": "Expanding. Net margin 47.2% in Sep 2026 vs 45.7% in Sep 2025"
      },
      {
       "check": "Earnings quality",
       "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$604M vs net profit US$526M"
+      "finding": "FY to Dec 2025: operating cash flow US$17.65B vs net profit US$14.97B"
      },
      {
       "check": "Surprises",
       "result": "PASS",
-      "finding": "Last reports vs estimates: +549%, +223%, 0%, +11%"
+      "finding": "Last reports vs estimates: +12%, +4%, +6%, +3%"
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count +11.9% a year over 3 yr (dilution); institutions hold 96% (over-owned); 3 insiders sold US$114M in 180 days (latest 2026-11-17), 1.13% of the company; 3 sold within 90 days of each other"
+      "result": "CAUTION",
+      "finding": "Share count -2.2% a year over 3 yr; institutions hold 91% (over-owned); 8 insiders sold US$71M in 180 days (latest 2026-11-02), 0.01% of the company; 6 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash US$4M, debt US$3.87B: net debt US$3.86B; net debt is 6.4x a year's operating cash flow; ROE 21%"
+      "result": "PASS",
+      "finding": "Cash US$10.90B, debt US$19.00B: net debt US$8.10B; ROE 231%"
      },
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-24, 85 days away"
+      "finding": "Next results 2027-01-28, 57 days away"
      },
      {
       "check": "Filings",
@@ -181,16 +179,109 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
-    "cautions": 2
+    "fails": 0,
+    "cautions": 3
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "4W 19/7 2T",
-   "next_earnings": "2027-02-24",
+   "as_of": "2026-12-02",
+   "footprint": "3W 8/2 2T",
+   "next_earnings": "2027-01-28",
    "priority": 2
+  },
+  {
+   "code": "CSX",
+   "symbol": "CSX",
+   "name": "CSX Corporation",
+   "industry": "Rail Transportation",
+   "status": "Breaking out",
+   "setup": "VCP",
+   "price": 52.67,
+   "pivot": 52.35,
+   "dist_pivot": 0.6,
+   "rs": 83,
+   "score": 54,
+   "stage": "2",
+   "base_no": 4,
+   "warnings": [
+    "Late-stage base (\u2248 base 4): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 52.35,
+    "max": 54.9675,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Earnings and sales aren't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Jan 2026 -7%, Apr 2026 +26%, Jul 2026 +23%, Oct 2026 +30%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +12%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 26.2% in Sep 2026 vs 19.3% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "PASS",
+      "finding": "FY to Dec 2025: operating cash flow US$4.61B vs net profit US$2.89B"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: -5%, +11%, +4%, +7%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count -3.4% a year over 3 yr; institutions hold 82% (over-owned); 3 insiders sold US$3M in 180 days (latest 2026-10-26), 0.00% of the company"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$675M, debt US$19.35B: net debt US$18.68B; ROE 26%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-01-28, 57 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 3
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-02",
+   "footprint": "18W 14/7 3T",
+   "next_earnings": "2027-01-28",
+   "priority": 3
   },
   {
    "code": "APA",
@@ -311,97 +402,6 @@
    "as_of": "2026-12-02",
    "footprint": "5W 6/4 2T",
    "next_earnings": "2027-02-18",
-   "priority": 3
-  },
-  {
-   "code": "TRGP",
-   "symbol": "TRGP",
-   "name": "Targa Resources",
-   "industry": "Oil & Gas Storage & Transportation",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 300.59,
-   "pivot": 300.39,
-   "dist_pivot": 0.1,
-   "rs": 85,
-   "score": 52,
-   "stage": "2",
-   "base_no": 3,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 300.39,
-    "max": 315.4095,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings isn't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Feb 2026 +48%, May 2026 +46%, Aug 2026 +61%, Nov 2026 +23%"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +35%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Flat. Net margin 11.8% in Sep 2026 vs 11.5% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow US$3.92B vs net profit US$1.92B. Inventory +28% vs sales +4%"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +12%, +7%, +14%, +4%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count -1.7% a year over 3 yr; institutions hold 98% (over-owned); 3 insiders sold US$2M in 180 days (latest 2026-09-01), 0.00% of the company; 3 sold within 90 days of each other"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$166M, debt US$17.52B: net debt US$17.36B; ROE 73%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-18, 79 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 4
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "4W 17/9 2T",
-   "next_earnings": "2027-02-18",
    "priority": 4
   },
   {
@@ -411,9 +411,9 @@
    "industry": "Movies & Entertainment",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 189.14,
+   "price": 189.59,
    "pivot": 185.15,
-   "dist_pivot": 2.2,
+   "dist_pivot": 2.4,
    "rs": 77,
    "score": 52,
    "stage": "2",
@@ -476,7 +476,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-18, 79 days away"
+      "finding": "Next results 2027-02-18, 78 days away"
      },
      {
       "check": "Filings",
@@ -490,7 +490,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "footprint": "15W 13/9 2T",
    "next_earnings": "2027-02-18",
    "priority": 5
@@ -619,19 +619,110 @@
    "priority": 6
   },
   {
-   "code": "RL",
-   "symbol": "RL",
-   "name": "Ralph Lauren Corporation",
-   "industry": "Apparel, Accessories & Luxury Goods",
+   "code": "UNP",
+   "symbol": "UNP",
+   "name": "Union Pacific Corporation",
+   "industry": "Rail Transportation",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 407.81,
-   "pivot": 406.07,
-   "dist_pivot": 0.4,
-   "rs": 75,
-   "score": 47,
+   "price": 304.18,
+   "pivot": 304.12,
+   "dist_pivot": 0.0,
+   "rs": 72,
+   "score": 46,
    "stage": "2",
-   "base_no": 1,
+   "base_no": 2,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": false,
+    "pass": false,
+    "accel": true,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 304.12,
+    "max": 319.326,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Earnings and sales aren't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Jan 2026 -4%, Apr 2026 +8%, Jul 2026 +12%, Oct 2026 +15%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +15%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "CAUTION",
+      "finding": "Flat. Net margin 28.8% in Sep 2026 vs 28.6% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "PASS",
+      "finding": "FY to Dec 2025: operating cash flow US$9.29B vs net profit US$7.14B"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: 0%, +2%, +5%, +2%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count -1.1% a year over 3 yr; institutions hold 92% (over-owned); no insider buying or selling in 180 days"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$1.52B, debt US$32.82B: net debt US$31.31B; ROE 39%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-01-26, 55 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 4
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-02",
+   "footprint": "18W 15/7 3T",
+   "next_earnings": "2027-01-26",
+   "priority": 7
+  },
+  {
+   "code": "IEX",
+   "symbol": "IEX",
+   "name": "IDEX Corporation",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "status": "Breaking out",
+   "setup": "VCP",
+   "price": 240.0929,
+   "pivot": 239.45,
+   "dist_pivot": 0.3,
+   "rs": 74,
+   "score": 42,
+   "stage": "2",
+   "base_no": 2,
    "warnings": [],
    "ff": {
     "data": true,
@@ -644,8 +735,8 @@
    },
    "gap": null,
    "buy": {
-    "trigger": 406.07,
-    "max": 426.3735,
+    "trigger": 239.45,
+    "max": 251.4225,
     "grade": "B"
    },
    "checks": {
@@ -655,42 +746,42 @@
      {
       "check": "Earnings",
       "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Feb 2026 +29%, May 2026 +23%, Aug 2026 +22%, Nov 2026 +22%"
+      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Feb 2026 +3%, Apr 2026 +14%, Jul 2026 +12%, Oct 2026 +15%"
      },
      {
       "check": "Sales",
       "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +9%"
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +8%"
      },
      {
       "check": "Margins and Code 33",
       "result": "PASS",
-      "finding": "Expanding. Net margin 13.5% in Sep 2026 vs 10.3% in Sep 2025"
+      "finding": "Expanding. Net margin 15.1% in Sep 2026 vs 14.5% in Sep 2025"
      },
      {
       "check": "Earnings quality",
       "result": "PASS",
-      "finding": "FY to Mar 2026: operating cash flow US$1.15B vs net profit US$941M"
+      "finding": "FY to Dec 2025: operating cash flow US$680M vs net profit US$483M"
      },
      {
       "check": "Surprises",
       "result": "PASS",
-      "finding": "Last reports vs estimates: +7%, +10%, +6%, +9%"
+      "finding": "Last reports vs estimates: +3%, +13%, +10%, +4%"
      },
      {
       "check": "Supply and ownership",
       "result": "CAUTION",
-      "finding": "Share count -2.9% a year over 3 yr; institutions hold 100% (over-owned); 4 insiders sold US$12M in 180 days (latest 2026-11-25), 0.05% of the company; 3 sold within 90 days of each other"
+      "finding": "Share count -0.4% a year over 3 yr; institutions hold 100% (over-owned); 1 insider sold US$92k in 180 days (latest 2026-08-12), 0.00% of the company"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$2.06B, debt US$3.01B: net debt US$944M; ROE 40%"
+      "finding": "Cash US$580M, debt US$1.85B: net debt US$1.27B; ROE 13%"
      },
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-04, 65 days away"
+      "finding": "Next results 2027-02-03, 63 days away"
      },
      {
       "check": "Filings",
@@ -704,10 +795,10 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "23W 21/2 3T",
-   "next_earnings": "2027-02-04",
-   "priority": 7
+   "as_of": "2026-12-02",
+   "footprint": "17W 10/10 4T",
+   "next_earnings": "2027-02-03",
+   "priority": 8
   },
   {
    "code": "JHX",
@@ -833,7 +924,7 @@
    "as_of": "2026-12-02",
    "footprint": "16W 21/2 4T",
    "next_earnings": "2027-02-09",
-   "priority": 8
+   "priority": 9
   },
   {
    "code": "JHX",
@@ -842,11 +933,11 @@
    "industry": "Construction Materials",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 28.755,
+   "price": 28.695,
    "pivot": 29.37,
-   "dist_pivot": -2.1,
-   "rs": 80,
-   "score": 60,
+   "dist_pivot": -2.3,
+   "rs": 81,
+   "score": 62,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -860,7 +951,7 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 15,
+    "days_ago": 16,
     "pct": 4.5,
     "vol_mult": 3.3,
     "held": true
@@ -912,7 +1003,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-09, 70 days away"
+      "finding": "Next results 2027-02-09, 69 days away"
      },
      {
       "check": "Filings",
@@ -926,10 +1017,10 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "footprint": "12W 24/3 4T",
    "next_earnings": "2027-02-09",
-   "priority": 9
+   "priority": 10
   },
   {
    "code": "BTSG",
@@ -938,11 +1029,11 @@
    "industry": "Health Care Services",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 66.08,
-   "pivot": 67.2399,
-   "dist_pivot": -1.7,
+   "price": 66.865,
+   "pivot": 68.14,
+   "dist_pivot": -1.9,
    "rs": 92,
-   "score": 58,
+   "score": 59,
    "stage": "2",
    "base_no": 7,
    "warnings": [
@@ -958,14 +1049,14 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 21,
+    "days_ago": 22,
     "pct": 8.4,
     "vol_mult": 2.6,
     "held": true
    },
    "buy": {
-    "trigger": 67.2399,
-    "max": 70.6019,
+    "trigger": 68.14,
+    "max": 71.547,
     "grade": "A"
    },
    "checks": {
@@ -1000,7 +1091,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count +3.9% a year over 3 yr; institutions hold 100% (over-owned); 5 insiders sold US$878M in 180 days (latest 2026-09-14), 6.68% of the company; 4 sold within 90 days of each other"
+      "finding": "Share count +3.9% a year over 3 yr; institutions hold 100% (over-owned); 5 insiders sold US$878M in 180 days (latest 2026-09-14), 6.59% of the company; 4 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
@@ -1010,7 +1101,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-26, 87 days away"
+      "finding": "Next results 2027-02-26, 86 days away"
      },
      {
       "check": "Filings",
@@ -1024,10 +1115,10 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "footprint": "18W 26/16 5T",
    "next_earnings": "2027-02-26",
-   "priority": 10
+   "priority": 11
   },
   {
    "code": "CPAY",
@@ -1036,11 +1127,11 @@
    "industry": "Transaction & Payment Processing Services",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 449.06,
+   "price": 460.61,
    "pivot": 466.01,
-   "dist_pivot": -3.6,
-   "rs": 87,
-   "score": 59,
+   "dist_pivot": -1.2,
+   "rs": 89,
+   "score": 63,
    "stage": "2",
    "base_no": 3,
    "warnings": [],
@@ -1054,7 +1145,7 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 17,
+    "days_ago": 18,
     "pct": 8.6,
     "vol_mult": 3.8,
     "held": true
@@ -1096,7 +1187,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count -2.3% a year over 3 yr; institutions hold 100% (over-owned); 5 insiders sold US$225M in 180 days (latest 2026-11-24), 0.78% of the company; 5 sold within 90 days of each other"
+      "finding": "Share count -2.3% a year over 3 yr; institutions hold 100% (over-owned); 5 insiders sold US$225M in 180 days (latest 2026-11-24), 0.76% of the company; 5 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
@@ -1106,7 +1197,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-03, 64 days away"
+      "finding": "Next results 2027-02-03, 63 days away"
      },
      {
       "check": "Filings",
@@ -1120,10 +1211,304 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "3W 11/8 2T",
+   "as_of": "2026-12-02",
+   "footprint": "4W 11/8 2T",
    "next_earnings": "2027-02-03",
-   "priority": 11
+   "priority": 12
+  },
+  {
+   "code": "EAT",
+   "symbol": "EAT",
+   "name": "Brinker International",
+   "industry": "Restaurants",
+   "status": "Buy-ready",
+   "setup": "cheat (3-C)",
+   "price": 211.47,
+   "pivot": 214.115,
+   "dist_pivot": -1.2,
+   "rs": 86,
+   "score": 52,
+   "stage": "2",
+   "base_no": 1,
+   "warnings": [
+    "Largest one-day drop in 6 months happened in the last 2 weeks"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": true,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 24,
+    "pct": 5.2,
+    "vol_mult": 2.8,
+    "held": true
+   },
+   "buy": {
+    "trigger": 214.115,
+    "max": 224.8208,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Fails on supply and ownership",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Jan 2026 +2%, Apr 2026 +9%, Aug 2026 +23%, Oct 2026 +44%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +9%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "CAUTION",
+      "finding": "Flat. Net margin 7.7% in Sep 2026 vs 7.4% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "PASS",
+      "finding": "FY to Jun 2026: operating cash flow US$789M vs net profit US$487M"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +9%, +1%, 0%, +13%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "FAIL",
+      "finding": "Share count -1.8% a year over 3 yr; institutions hold 100% (over-owned); 11 insiders sold US$42M in 180 days (latest 2026-11-17), 0.48% of the company; 11 sold within 90 days of each other"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$110M, debt US$1.76B: net debt US$1.65B; ROE 135%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-01-27, 56 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 3
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-02",
+   "footprint": "14W 29/20 3T",
+   "next_earnings": "2027-01-27",
+   "priority": 13
+  },
+  {
+   "code": "ECPG",
+   "symbol": "ECPG",
+   "name": "Encore Capital Group, Inc.",
+   "industry": "Consumer Finance",
+   "status": "Buy-ready",
+   "setup": "low cheat",
+   "price": 104.97,
+   "pivot": 108.0,
+   "dist_pivot": -2.8,
+   "rs": 93,
+   "score": 42,
+   "stage": "2",
+   "base_no": 7,
+   "warnings": [
+    "Late-stage base (\u2248 base 7): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 18,
+    "pct": 10.0,
+    "vol_mult": 2.5,
+    "held": true
+   },
+   "buy": {
+    "trigger": 108.0,
+    "max": 113.4,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Sales isn't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 from a loss, May 2026 +102%, Aug 2026 +57%, Nov 2026 +75%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +18%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 22.8% in Sep 2026 vs 16.2% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "CAUTION",
+      "finding": "Cash flow lags profit. FY to Dec 2025: operating cash flow US$153M vs net profit US$257M"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +99%, +41%, +51%, +66%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count -2.4% a year over 3 yr; institutions hold 100% (over-owned); 3 insiders sold US$2M in 180 days (latest 2026-11-09), 0.10% of the company"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "CAUTION",
+      "finding": "Cash US$157M, debt US$4.00B: net debt US$3.84B; net debt is 25.1x a year's operating cash flow; ROE 35%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-24, 84 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 4
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-02",
+   "footprint": "4W 23/21 1T",
+   "next_earnings": "2027-02-24",
+   "priority": 14
+  },
+  {
+   "code": "ETSY",
+   "symbol": "ETSY",
+   "name": "Etsy",
+   "industry": "Broadline Retail",
+   "status": "Buy-ready",
+   "setup": "low cheat",
+   "price": 82.18,
+   "pivot": 82.94,
+   "dist_pivot": -0.9,
+   "rs": 85,
+   "score": 40,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [
+    "Largest one-day drop in 6 months happened in the last 2 weeks"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 24,
+    "pct": 6.2,
+    "vol_mult": 2.4,
+    "held": false
+   },
+   "buy": {
+    "trigger": 82.94,
+    "max": 87.087,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Fails on supply and ownership",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Feb 2026 -30%, Apr 2026 from a loss, Aug 2026 -152%, Oct 2026 +617%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +11%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 123.3% in Sep 2026 vs 12.1% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "PASS",
+      "finding": "FY to Dec 2025: operating cash flow US$693M vs net profit US$163M"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +8%, -4%, -149%, +617%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "FAIL",
+      "finding": "Share count -8.1% a year over 3 yr; institutions hold 100% (over-owned); 9 insiders sold US$48M in 180 days (latest 2026-11-02), 0.67% of the company; 9 sold within 90 days of each other"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$1.62B, debt US$3.08B: net debt US$1.46B"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-25, 85 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 2
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-02",
+   "footprint": "4W 22/22 1T",
+   "next_earnings": "2027-02-25",
+   "priority": 15
   },
   {
    "code": "SHV",
@@ -1249,7 +1634,98 @@
    "as_of": "2026-12-02",
    "footprint": "12W 26/6 2T",
    "next_earnings": null,
-   "priority": 12
+   "priority": 16
+  },
+  {
+   "code": "QNST",
+   "symbol": "QNST",
+   "name": "QuinStreet, Inc.",
+   "industry": "Interactive Media & Services",
+   "status": "Buy-ready",
+   "setup": "cheat (3-C)",
+   "price": 19.23,
+   "pivot": 19.49,
+   "dist_pivot": -1.3,
+   "rs": 91,
+   "score": 66,
+   "stage": "2",
+   "base_no": 2,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": true,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 19.49,
+    "max": 20.4645,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Fails on supply and ownership",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 +20%, May 2026 +48%, Aug 2026 +100%, Nov 2026 +127%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +46%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 4.1% in Sep 2026 vs 1.6% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "CAUTION",
+      "finding": "FY to Jun 2026: operating cash flow US$131M vs net profit US$81M. Receivables +33% vs sales +18%"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +21%, -2%, +13%, +28%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "FAIL",
+      "finding": "Share count +1.4% a year over 3 yr; institutions hold 100% (over-owned); 3 insiders sold US$17M in 180 days (latest 2026-08-18), 1.58% of the company; 3 sold within 90 days of each other"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$128M, debt US$78M: net cash US$51M; ROE 32%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-04, 64 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 1
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-02",
+   "footprint": "16W 37/17 2T",
+   "next_earnings": "2027-02-04",
+   "priority": 17
   },
   {
    "code": "WKC",
@@ -1258,9 +1734,9 @@
    "industry": "Oil & Gas Refining & Marketing",
    "status": "Buy-ready",
    "setup": "low cheat",
-   "price": 36.52,
+   "price": 36.74,
    "pivot": 37.34,
-   "dist_pivot": -2.2,
+   "dist_pivot": -1.6,
    "rs": 90,
    "score": 65,
    "stage": "2",
@@ -1323,7 +1799,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-18, 79 days away"
+      "finding": "Next results 2027-02-18, 78 days away"
      },
      {
       "check": "Filings",
@@ -1337,101 +1813,10 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "footprint": "18W 16/12 2T",
    "next_earnings": "2027-02-18",
-   "priority": 13
-  },
-  {
-   "code": "QNST",
-   "symbol": "QNST",
-   "name": "QuinStreet, Inc.",
-   "industry": "Interactive Media & Services",
-   "status": "Buy-ready",
-   "setup": "cheat (3-C)",
-   "price": 19.045,
-   "pivot": 19.44,
-   "dist_pivot": -2.0,
-   "rs": 91,
-   "score": 64,
-   "stage": "2",
-   "base_no": 2,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": true,
-    "accel": true,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 19.44,
-    "max": 20.412,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 +20%, May 2026 +48%, Aug 2026 +100%, Nov 2026 +127%"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +46%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 4.1% in Sep 2026 vs 1.6% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Jun 2026: operating cash flow US$131M vs net profit US$81M. Receivables +33% vs sales +18%"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +21%, -2%, +13%, +28%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count +1.4% a year over 3 yr; institutions hold 100% (over-owned); 3 insiders sold US$17M in 180 days (latest 2026-08-18), 1.60% of the company; 3 sold within 90 days of each other"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$128M, debt US$78M: net cash US$51M; ROE 32%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-04, 65 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 1,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "16W 37/17 2T",
-   "next_earnings": "2027-02-04",
-   "priority": 14
+   "priority": 18
   },
   {
    "code": "APA",
@@ -1440,11 +1825,11 @@
    "industry": "Oil & Gas Exploration & Production",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 47.6,
-   "pivot": 48.4953,
-   "dist_pivot": -1.8,
+   "price": 48.345,
+   "pivot": 48.8682,
+   "dist_pivot": -1.1,
    "rs": 94,
-   "score": 61,
+   "score": 63,
    "stage": "2",
    "base_no": 6,
    "warnings": [
@@ -1461,8 +1846,8 @@
    },
    "gap": null,
    "buy": {
-    "trigger": 48.4953,
-    "max": 50.9201,
+    "trigger": 48.8682,
+    "max": 51.3116,
     "grade": "B"
    },
    "checks": {
@@ -1507,7 +1892,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-24, 85 days away"
+      "finding": "Next results 2027-02-24, 84 days away"
      },
      {
       "check": "Filings",
@@ -1521,283 +1906,10 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "footprint": "4W 19/10 2T",
    "next_earnings": "2027-02-24",
-   "priority": 15
-  },
-  {
-   "code": "COP",
-   "symbol": "COP",
-   "name": "ConocoPhillips",
-   "industry": "Oil & Gas Exploration & Production",
-   "status": "Buy-ready",
-   "setup": "VCP",
-   "price": 139.96,
-   "pivot": 142.23,
-   "dist_pivot": -1.6,
-   "rs": 84,
-   "score": 60,
-   "stage": "2",
-   "base_no": 3,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": true,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 142.23,
-    "max": 149.3415,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: supply and ownership",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "EPS vs a year earlier (quarterly): Feb 2026 -48%, Apr 2026 -10%, Aug 2026 +128%, Nov 2026 +103%"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +29%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 20.6% in Sep 2026 vs 11.5% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$19.80B vs net profit US$7.99B"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: -7%, +10%, +11%, +7%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +0.0% a year over 3 yr; institutions hold 88% (over-owned); 3 insiders sold US$3M in 180 days (latest 2026-11-25), 0.00% of the company"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$6.98B, debt US$23.44B: net debt US$16.46B; ROE 18%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-04, 65 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "4W 15/8 2T",
-   "next_earnings": "2027-02-04",
-   "priority": 16
-  },
-  {
-   "code": "EOG",
-   "symbol": "EOG",
-   "name": "EOG Resources",
-   "industry": "Oil & Gas Exploration & Production",
-   "status": "Buy-ready",
-   "setup": "VCP",
-   "price": 152.66,
-   "pivot": 156.07,
-   "dist_pivot": -2.2,
-   "rs": 77,
-   "score": 56,
-   "stage": "2",
-   "base_no": 3,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": true,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 156.07,
-    "max": 163.8735,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: supply and ownership",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "EPS vs a year earlier (quarterly): Feb 2026 -17%, May 2026 +19%, Aug 2026 +118%, Nov 2026 +80%"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +43%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 34.0% in Sep 2026 vs 25.7% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$10.04B vs net profit US$4.98B"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +3%, +6%, +2%, +9%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count -2.9% a year over 3 yr; institutions hold 97% (over-owned); 3 insiders sold US$8M in 180 days (latest 2026-09-25), 0.01% of the company; 3 sold within 90 days of each other"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$3.40B, debt US$8.41B: net debt US$5.01B; ROE 26%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-23, 84 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "4W 13/9 2T",
-   "next_earnings": "2027-02-23",
-   "priority": 17
-  },
-  {
-   "code": "CR",
-   "symbol": "CR",
-   "name": "Crane",
-   "industry": "Industrial Machinery & Supplies & Components",
-   "status": "Buy-ready",
-   "setup": "cheat (3-C)",
-   "price": 218.6,
-   "pivot": 221.74,
-   "dist_pivot": -1.4,
-   "rs": 70,
-   "score": 42,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": true,
-    "accel": true,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 221.74,
-    "max": 232.827,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings isn't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Jan 2026 +21%, Apr 2026 +19%, Jul 2026 +20%, Oct 2026 +25%"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +28%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Being squeezed. Net margin 12.9% in Sep 2026 vs 15.5% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$395M vs net profit US$367M"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +8%, +14%, +7%, +13%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +0.8% a year over 3 yr; institutions hold 83% (over-owned); no insider buying or selling in 180 days"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$506M, debt US$1.22B: net debt US$710M; ROE 16%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-01-25, 55 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 3
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "18W 21/15 1T",
-   "next_earnings": "2027-01-25",
-   "priority": 18
+   "priority": 19
   },
   {
    "code": "AVH",
@@ -1925,7 +2037,7 @@
    "as_of": "2026-12-02",
    "footprint": "3W 15/9 2T",
    "next_earnings": "2025-08-06",
-   "priority": 19
+   "priority": 20
   },
   {
    "code": "MYX",
@@ -2053,97 +2165,6 @@
    "as_of": "2026-12-02",
    "footprint": "57W 69/15 10T",
    "next_earnings": "2025-08-20",
-   "priority": 20
-  },
-  {
-   "code": "CRL",
-   "symbol": "CRL",
-   "name": "Charles River Laboratories",
-   "industry": "Life Sciences Tools & Services",
-   "status": "Buy-ready",
-   "setup": "cheat (3-C)",
-   "price": 345.285,
-   "pivot": 357.34,
-   "dist_pivot": -3.4,
-   "rs": 98,
-   "score": 69,
-   "stage": "2",
-   "base_no": 2,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": true,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 357.34,
-    "max": 375.207,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on sales",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Feb 2026 -10%, May 2026 -12%, Aug 2026 -3%, Nov 2026 +27%"
-     },
-     {
-      "check": "Sales",
-      "result": "FAIL",
-      "finding": "Sales flat or falling. Sales vs a year earlier (quarterly): Sep 2026 -2%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 33.9% in Sep 2026 vs 5.4% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$738M vs net profit -US$144M"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +2%, +5%, +10%, +4%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -1.1% a year over 3 yr; institutions hold 100% (over-owned); 6 insiders sold US$54M in 180 days (latest 2026-11-23), 0.33% of the company; 6 sold within 90 days of each other"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$214M, debt US$2.57B: net debt US$2.36B; ROE 1%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-17, 78 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 2,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-01",
-   "footprint": "4W 18/13 2T",
-   "next_earnings": "2027-02-17",
    "priority": 21
   },
   {
