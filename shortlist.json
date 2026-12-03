@@ -1,6 +1,104 @@
 {
- "generated": "2026-12-03T20:56:44Z",
+ "generated": "2026-12-03T21:11:46Z",
  "stocks": [
+  {
+   "code": "R",
+   "symbol": "R",
+   "name": "Ryder",
+   "industry": "Cargo Ground Transportation",
+   "status": "Breaking out",
+   "setup": "VCP",
+   "price": 302.42,
+   "pivot": 288.6104,
+   "dist_pivot": 4.8,
+   "rs": 92,
+   "score": 63,
+   "stage": "2",
+   "base_no": 5,
+   "warnings": [
+    "Late-stage base (\u2248 base 5): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": false,
+    "pass": false,
+    "accel": true,
+    "code33": false,
+    "gap": true,
+    "edge": false
+   },
+   "gap": {
+    "days_ago": 29,
+    "pct": 4.4,
+    "vol_mult": 2.3,
+    "held": true
+   },
+   "buy": {
+    "trigger": 288.6104,
+    "max": 303.0409,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Earnings and sales aren't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Feb 2026 +4%, Apr 2026 +3%, Jul 2026 +12%, Oct 2026 +21%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +9%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "CAUTION",
+      "finding": "Flat. Net margin 4.7% in Sep 2026 vs 4.3% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "PASS",
+      "finding": "FY to Dec 2025: operating cash flow US$2.59B vs net profit US$499M"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: 0%, +12%, +1%, +4%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "PASS",
+      "finding": "Share count -5.2% a year over 3 yr"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$198M, debt US$8.68B: net debt US$8.48B"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 3
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-03",
+   "footprint": "4W 9/5 2T",
+   "next_earnings": null,
+   "priority": 1
+  },
   {
    "code": "APOG",
    "symbol": "APOG",
@@ -8,7 +106,7 @@
    "industry": "Building Products",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 48.47,
+   "price": 48.5,
    "pivot": 48.3,
    "dist_pivot": 0.4,
    "rs": 90,
@@ -67,18 +165,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count -1.5% a year over 3 yr; institutions hold 100% (over-owned); 1 insider sold US$54k in 180 days (latest 2026-10-27), 0.01% of the company"
+      "result": "PASS",
+      "finding": "Share count -1.5% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$40M, debt US$286M: net debt US$247M; ROE 13%"
+      "finding": "Cash US$40M, debt US$286M: net debt US$247M"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-01-06, 34 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -87,15 +185,15 @@
      }
     ],
     "fails": 0,
-    "cautions": 4
+    "cautions": 3
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "22W 32/5 5T",
-   "next_earnings": "2027-01-06",
-   "priority": 1
+   "next_earnings": null,
+   "priority": 2
   },
   {
    "code": "LYV",
@@ -104,9 +202,9 @@
    "industry": "Movies & Entertainment",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 189.54,
+   "price": 189.46,
    "pivot": 185.15,
-   "dist_pivot": 2.4,
+   "dist_pivot": 2.3,
    "rs": 79,
    "score": 54,
    "stage": "2",
@@ -158,18 +256,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +0.6% a year over 3 yr; institutions hold 85% (over-owned); 2 insiders sold US$904k in 180 days (latest 2026-08-24), 0.00% of the company"
+      "result": "PASS",
+      "finding": "Share count +0.6% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$7.09B, debt US$10.40B: net debt US$3.31B; ROE 21%"
+      "finding": "Cash US$7.09B, debt US$10.40B: net debt US$3.31B"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-18, 77 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -178,15 +276,15 @@
      }
     ],
     "fails": 0,
-    "cautions": 3
+    "cautions": 2
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "15W 13/9 2T",
-   "next_earnings": "2027-02-18",
-   "priority": 2
+   "next_earnings": null,
+   "priority": 3
   },
   {
    "code": "BSL",
@@ -309,97 +407,6 @@
    "as_of": "2026-12-03",
    "footprint": "5W 11/10 2T",
    "next_earnings": "2027-02-15",
-   "priority": 3
-  },
-  {
-   "code": "ECL",
-   "symbol": "ECL",
-   "name": "Ecolab",
-   "industry": "Specialty Chemicals",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 312.895,
-   "pivot": 312.63,
-   "dist_pivot": 0.1,
-   "rs": 72,
-   "score": 43,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 312.63,
-    "max": 328.2615,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales aren't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Feb 2026 +15%, Apr 2026 +13%, Jul 2026 +11%, Oct 2026 +5%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +13%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Being squeezed. Net margin 11.7% in Sep 2026 vs 14.0% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$2.95B vs net profit US$2.08B"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +1%, 0%, 0%, 0%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count -0.3% a year over 3 yr; institutions hold 95% (over-owned); 4 insiders sold US$15M in 180 days (latest 2026-11-30), 0.02% of the company; 4 sold within 90 days of each other; 4 bought on m"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$646M, debt US$9.00B: net debt US$8.35B; ROE 21%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-09, 68 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 4
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-03",
-   "footprint": "4W 8/2 2T",
-   "next_earnings": "2027-02-09",
    "priority": 4
   },
   {
@@ -409,11 +416,11 @@
    "industry": "Building Products",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 372.35,
+   "price": 372.93,
    "pivot": 372.0345,
-   "dist_pivot": 0.1,
-   "rs": 75,
-   "score": 43,
+   "dist_pivot": 0.2,
+   "rs": 76,
+   "score": 44,
    "stage": "2",
    "base_no": 4,
    "warnings": [
@@ -465,18 +472,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +0.1% a year over 3 yr; institutions hold 100% (over-owned); 3 insiders sold US$7M in 180 days (latest 2026-11-19), 0.05% of the company; 3 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count +0.1% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$406M, debt US$198M: net cash US$208M; ROE 21%"
+      "finding": "Cash US$406M, debt US$198M: net cash US$208M"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-10, 69 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -485,14 +492,14 @@
      }
     ],
     "fails": 0,
-    "cautions": 4
+    "cautions": 3
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "22W 15/8 4T",
-   "next_earnings": "2027-02-10",
+   "next_earnings": null,
    "priority": 5
   },
   {
@@ -502,9 +509,9 @@
    "industry": "Systems Software",
    "status": "Breaking out",
    "setup": "VCP",
-   "price": 31.255,
+   "price": 31.32,
    "pivot": 31.17,
-   "dist_pivot": 0.3,
+   "dist_pivot": 0.5,
    "rs": 74,
    "score": 35,
    "stage": "2",
@@ -558,18 +565,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count -2.2% a year over 3 yr; institutions hold 96% (over-owned); 3 insiders sold US$20M in 180 days (latest 2026-11-18), 0.11% of the company; 3 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count -2.2% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "CAUTION",
-      "finding": "Cash US$402M, debt US$8.26B: net debt US$7.86B; net debt is 5.1x a year's operating cash flow; ROE 46%"
+      "finding": "Cash US$402M, debt US$8.26B: net debt US$7.86B; net debt is 5.1x a year's operating cash flow"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-04, 63 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -578,14 +585,14 @@
      }
     ],
     "fails": 0,
-    "cautions": 4
+    "cautions": 3
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "12W 36/5 2T",
-   "next_earnings": "2027-02-04",
+   "next_earnings": null,
    "priority": 6
   },
   {
@@ -721,9 +728,9 @@
    "industry": "Health Care Services",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 67.22,
+   "price": 67.38,
    "pivot": 69.335,
-   "dist_pivot": -3.1,
+   "dist_pivot": -2.8,
    "rs": 93,
    "score": 60,
    "stage": "2",
@@ -753,7 +760,7 @@
    },
    "checks": {
     "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: supply and ownership, balance sheet",
+    "why": "Earnings and sales pass and nothing fails. Cautions: balance sheet",
     "rows": [
      {
       "check": "Earnings",
@@ -782,18 +789,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +3.9% a year over 3 yr; institutions hold 100% (over-owned); 1 insider sold US$874k in 180 days (latest 2026-09-14), 0.01% of the company"
+      "result": "PASS",
+      "finding": "Share count +3.9% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "CAUTION",
-      "finding": "Cash US$88M, debt US$2.71B: net debt US$2.62B; net debt is 5.3x a year's operating cash flow; ROE 16%"
+      "finding": "Cash US$88M, debt US$2.71B: net debt US$2.62B; net debt is 5.3x a year's operating cash flow"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-26, 85 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -802,14 +809,14 @@
      }
     ],
     "fails": 0,
-    "cautions": 2
+    "cautions": 1
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "18W 26/16 5T",
-   "next_earnings": "2027-02-26",
+   "next_earnings": null,
    "priority": 8
   },
   {
@@ -819,11 +826,11 @@
    "industry": "Construction Materials",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 28.315,
+   "price": 28.425,
    "pivot": 29.37,
-   "dist_pivot": -3.6,
-   "rs": 75,
-   "score": 55,
+   "dist_pivot": -3.2,
+   "rs": 76,
+   "score": 56,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -879,17 +886,17 @@
      {
       "check": "Supply and ownership",
       "result": "CAUTION",
-      "finding": "Share count +9.5% a year over 3 yr (dilution); institutions hold 58%"
+      "finding": "Share count +9.5% a year over 3 yr (dilution)"
      },
      {
       "check": "Balance sheet",
       "result": "CAUTION",
-      "finding": "Cash US$269M, debt US$4.79B: net debt US$4.52B; net debt is 7.7x a year's operating cash flow; ROE 5%"
+      "finding": "Cash US$269M, debt US$4.79B: net debt US$4.52B; net debt is 7.7x a year's operating cash flow"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-09, 68 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -905,7 +912,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "12W 24/5 4T",
-   "next_earnings": "2027-02-09",
+   "next_earnings": null,
    "priority": 9
   },
   {
@@ -915,9 +922,9 @@
    "industry": "Transaction & Payment Processing Services",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 23.24,
+   "price": 23.31,
    "pivot": 24.3,
-   "dist_pivot": -4.4,
+   "dist_pivot": -4.1,
    "rs": 82,
    "score": 51,
    "stage": "2",
@@ -946,8 +953,8 @@
     "grade": "A"
    },
    "checks": {
-    "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails. Cautions: supply and ownership",
     "rows": [
      {
       "check": "Earnings",
@@ -976,18 +983,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count +6.7% a year over 3 yr (dilution); institutions hold 96% (over-owned); 5 insiders sold US$31M in 180 days (latest 2026-11-30), 0.63% of the company; 5 sold within 90 days of each other; 1 "
+      "result": "CAUTION",
+      "finding": "Share count +6.7% a year over 3 yr (dilution)"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$542M, debt US$192M: net cash US$350M; ROE 36%"
+      "finding": "Cash US$542M, debt US$192M: net cash US$350M"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-17, 76 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -995,15 +1002,15 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
-    "cautions": 0
+    "fails": 0,
+    "cautions": 1
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "4W 29/7 3T",
-   "next_earnings": "2027-02-17",
+   "next_earnings": null,
    "priority": 10
   },
   {
@@ -1141,9 +1148,9 @@
    "industry": "Restaurants",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 213.37,
+   "price": 213.73,
    "pivot": 214.71,
-   "dist_pivot": -0.6,
+   "dist_pivot": -0.5,
    "rs": 87,
    "score": 53,
    "stage": "2",
@@ -1173,7 +1180,7 @@
    },
    "checks": {
     "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "why": "Earnings and sales aren't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
@@ -1202,18 +1209,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -1.8% a year over 3 yr; institutions hold 100% (over-owned); 11 insiders sold US$42M in 180 days (latest 2026-11-17), 0.47% of the company; 11 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count -1.8% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$110M, debt US$1.76B: net debt US$1.65B; ROE 135%"
+      "finding": "Cash US$110M, debt US$1.76B: net debt US$1.65B"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-01-27, 55 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1221,7 +1228,7 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
+    "fails": 0,
     "cautions": 3
    },
    "news": null,
@@ -1229,7 +1236,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "14W 29/20 3T",
-   "next_earnings": "2027-01-27",
+   "next_earnings": null,
    "priority": 12
   },
   {
@@ -1239,11 +1246,11 @@
    "industry": "Broadline Retail",
    "status": "Buy-ready",
    "setup": "low cheat",
-   "price": 82.27,
+   "price": 82.13,
    "pivot": 83.59,
-   "dist_pivot": -1.6,
-   "rs": 85,
-   "score": 40,
+   "dist_pivot": -1.7,
+   "rs": 84,
+   "score": 39,
    "stage": "2",
    "base_no": 3,
    "warnings": [
@@ -1271,7 +1278,7 @@
    },
    "checks": {
     "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "why": "Earnings and sales aren't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
@@ -1300,8 +1307,8 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -8.1% a year over 3 yr; institutions hold 100% (over-owned); 9 insiders sold US$48M in 180 days (latest 2026-11-02), 0.67% of the company; 9 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count -8.1% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
@@ -1310,8 +1317,8 @@
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-25, 84 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1319,7 +1326,7 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
+    "fails": 0,
     "cautions": 2
    },
    "news": null,
@@ -1327,7 +1334,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "4W 22/22 1T",
-   "next_earnings": "2027-02-25",
+   "next_earnings": null,
    "priority": 13
   },
   {
@@ -1337,9 +1344,9 @@
    "industry": "Oil & Gas Refining & Marketing",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 37.09,
+   "price": 36.96,
    "pivot": 37.34,
-   "dist_pivot": -0.7,
+   "dist_pivot": -1.0,
    "rs": 90,
    "score": 70,
    "stage": "2",
@@ -1361,8 +1368,8 @@
     "grade": "B"
    },
    "checks": {
-    "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails. Cautions: margins and code 33",
     "rows": [
      {
       "check": "Earnings",
@@ -1391,18 +1398,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -4.4% a year over 3 yr; institutions hold 100% (over-owned); 4 insiders sold US$5M in 180 days (latest 2026-11-02), 0.28% of the company; 4 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count -4.4% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$194M, debt US$697M: net debt US$504M; ROE -11%"
+      "finding": "Cash US$194M, debt US$697M: net debt US$504M"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-18, 77 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1410,7 +1417,7 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
+    "fails": 0,
     "cautions": 1
    },
    "news": null,
@@ -1418,7 +1425,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "18W 16/4 3T",
-   "next_earnings": "2027-02-18",
+   "next_earnings": null,
    "priority": 14
   },
   {
@@ -1428,9 +1435,9 @@
    "industry": "Diversified Support Services",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 32.34,
-   "pivot": 32.45,
-   "dist_pivot": -0.3,
+   "price": 32.48,
+   "pivot": 32.48,
+   "dist_pivot": 0.0,
    "rs": 93,
    "score": 64,
    "stage": "2",
@@ -1447,13 +1454,13 @@
    },
    "gap": null,
    "buy": {
-    "trigger": 32.45,
-    "max": 34.0725,
+    "trigger": 32.48,
+    "max": 34.104,
     "grade": "B"
    },
    "checks": {
     "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "why": "Earnings isn't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
@@ -1482,18 +1489,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -4.5% a year over 3 yr; institutions hold 100% (over-owned); 10 insiders sold US$17M in 180 days (latest 2026-09-11), 0.59% of the company; 10 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count -4.5% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "CAUTION",
-      "finding": "Cash US$98M, debt US$1.35B: net debt US$1.25B; net debt is 6.4x a year's operating cash flow; ROE 77%"
+      "finding": "Cash US$98M, debt US$1.35B: net debt US$1.25B; net debt is 6.4x a year's operating cash flow"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-10, 69 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1501,7 +1508,7 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
+    "fails": 0,
     "cautions": 3
    },
    "news": null,
@@ -1509,7 +1516,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "11W 26/14 3T",
-   "next_earnings": "2027-02-10",
+   "next_earnings": null,
    "priority": 15
   },
   {
@@ -1519,9 +1526,9 @@
    "industry": "Interactive Media & Services",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 18.86,
+   "price": 18.83,
    "pivot": 19.58,
-   "dist_pivot": -3.7,
+   "dist_pivot": -3.8,
    "rs": 89,
    "score": 64,
    "stage": "2",
@@ -1543,8 +1550,8 @@
     "grade": "B"
    },
    "checks": {
-    "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails. Cautions: earnings quality",
     "rows": [
      {
       "check": "Earnings",
@@ -1573,18 +1580,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count +1.4% a year over 3 yr; institutions hold 100% (over-owned); 3 insiders sold US$17M in 180 days (latest 2026-08-18), 1.61% of the company; 3 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count +1.4% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$128M, debt US$78M: net cash US$51M; ROE 32%"
+      "finding": "Cash US$128M, debt US$78M: net cash US$51M"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-04, 63 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1592,7 +1599,7 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
+    "fails": 0,
     "cautions": 1
    },
    "news": null,
@@ -1600,7 +1607,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "16W 37/17 2T",
-   "next_earnings": "2027-02-04",
+   "next_earnings": null,
    "priority": 16
   },
   {
@@ -1610,10 +1617,10 @@
    "industry": "Asset Management & Custody Banks",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 35.095,
+   "price": 35.04,
    "pivot": 36.26,
-   "dist_pivot": -3.2,
-   "rs": 81,
+   "dist_pivot": -3.4,
+   "rs": 80,
    "score": 62,
    "stage": "2",
    "base_no": 1,
@@ -1634,8 +1641,8 @@
     "grade": "B"
    },
    "checks": {
-    "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails",
     "rows": [
      {
       "check": "Earnings",
@@ -1664,18 +1671,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -8.4% a year over 3 yr; institutions hold 100% (over-owned); 3 insiders sold US$603M in 180 days (latest 2026-11-06), 3.91% of the company; 3 sold within 90 days of each other; 1 bought on"
+      "result": "PASS",
+      "finding": "Share count -8.4% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$66.54B, debt US$10.91B: net cash US$55.63B; ROE 20%"
+      "finding": "Cash US$66.54B, debt US$10.91B: net cash US$55.63B"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-08, 67 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1683,7 +1690,7 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 1,
+    "fails": 0,
     "cautions": 0
    },
    "news": null,
@@ -1691,7 +1698,7 @@
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "4W 12/6 2T",
-   "next_earnings": "2027-02-08",
+   "next_earnings": null,
    "priority": 17
   },
   {
@@ -1701,9 +1708,9 @@
    "industry": "Diversified Financial Services",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 54.09,
+   "price": 54.0,
    "pivot": 55.815,
-   "dist_pivot": -3.1,
+   "dist_pivot": -3.3,
    "rs": 81,
    "score": 61,
    "stage": "2",
@@ -1726,7 +1733,7 @@
    },
    "checks": {
     "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: earnings quality, supply and ownership",
+    "why": "Earnings and sales pass and nothing fails. Cautions: earnings quality",
     "rows": [
      {
       "check": "Earnings",
@@ -1755,18 +1762,18 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count -8.1% a year over 3 yr; institutions hold 100% (over-owned); 9 insiders sold US$10M in 180 days (latest 2026-11-27), 0.07% of the company; 8 sold within 90 days of each other"
+      "result": "PASS",
+      "finding": "Share count -8.1% a year over 3 yr"
      },
      {
       "check": "Balance sheet",
       "result": "PASS",
-      "finding": "Cash US$42.59B, debt US$6.56B: net cash US$36.03B; ROE 171%"
+      "finding": "Cash US$42.59B, debt US$6.56B: net cash US$36.03B"
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-03, 62 days away"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Filings",
@@ -1775,14 +1782,14 @@
      }
     ],
     "fails": 0,
-    "cautions": 2
+    "cautions": 1
    },
    "news": null,
    "market": "US",
    "currency": "US$",
    "as_of": "2026-12-03",
    "footprint": "4W 12/6 2T",
-   "next_earnings": "2027-02-03",
+   "next_earnings": null,
    "priority": 18
   },
   {
