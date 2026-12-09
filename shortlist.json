@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T06:06:43Z",
+ "generated": "2026-12-09T22:36:57Z",
  "stocks": [
   {
    "code": "INSW",
@@ -95,21 +95,149 @@
    "priority": 1
   },
   {
+   "code": "AVH",
+   "symbol": "AVH.AX",
+   "name": "AVITA MEDICAL INC.",
+   "industry": "Pharmaceuticals, Biotechnology & Life Sciences",
+   "status": "Breaking out",
+   "setup": "VCP",
+   "price": 5.19,
+   "pivot": 5.1,
+   "dist_pivot": 1.8,
+   "rs": 99,
+   "score": 81,
+   "stage": "2",
+   "base_no": 1,
+   "warnings": [
+    "Largest one-day drop in 6 months happened in the last 2 weeks"
+   ],
+   "ff": {
+    "data": true,
+    "eps": false,
+    "pass": false,
+    "accel": true,
+    "code33": false,
+    "gap": true,
+    "edge": false
+   },
+   "gap": {
+    "days_ago": 0,
+    "pct": 5.5,
+    "vol_mult": 2.4,
+    "held": true
+   },
+   "buy": {
+    "trigger": 5.1,
+    "max": 5.355,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Fail",
+    "why": "Fails on balance sheet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "n/a",
+      "finding": "No EPS history from Yahoo"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +53%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin -23.8% in Sep 2026 vs -77.3% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "PASS",
+      "finding": "FY to Dec 2025: operating cash flow -A$31M vs net profit -A$49M"
+     },
+     {
+      "check": "Surprises",
+      "result": "FAIL",
+      "finding": "Missed estimates last report. Last reports vs estimates: +18%, -15%, +35%, -25%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count +6.6% a year over 3 yr (dilution); institutions hold 0% (little sponsorship)"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "FAIL",
+      "finding": "Cash A$18M, debt A$46M: net debt A$28M; burning A$31M a year, about 7 months of cash; a capital raise looks likely"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Last reported 2025-08-06; next date not set yet"
+     },
+     {
+      "check": "Announcements",
+      "result": "PASS",
+      "finding": "No capital raise, halt or offering in the last 30 days (5 checked)"
+     }
+    ],
+    "fails": 2,
+    "cautions": 1
+   },
+   "news": {
+    "items": [
+     {
+      "date": "2026-12-09",
+      "text": "Notification regarding unquoted securities - AVH",
+      "tag": null
+     },
+     {
+      "date": "2026-12-09",
+      "text": "Notification regarding unquoted securities - AVH",
+      "tag": null
+     },
+     {
+      "date": "2026-12-09",
+      "text": "Cancel - Notification regarding unquoted securities - AVH",
+      "tag": null
+     },
+     {
+      "date": "2026-12-09",
+      "text": "Cancel - Notification regarding unquoted securities - AVH",
+      "tag": null
+     },
+     {
+      "date": "2026-12-04",
+      "text": "Notification regarding unquoted securities - AVH",
+      "tag": null
+     }
+    ],
+    "url": "https://www.asx.com.au/markets/company/AVH",
+    "note": "Latest 5 ASX announcements"
+   },
+   "market": "ASX",
+   "currency": "A$",
+   "as_of": "2026-12-09",
+   "footprint": "4W 15/9 2T",
+   "next_earnings": "2025-08-06",
+   "priority": 2
+  },
+  {
    "code": "MYX",
    "symbol": "MYX.AX",
    "name": "MAYNE PHARMA GROUP LIMITED",
    "industry": "Pharmaceuticals, Biotechnology & Life Sciences",
    "status": "Breaking out",
    "setup": "Power play",
-   "price": 6.13,
+   "price": 6.15,
    "pivot": 6.1,
-   "dist_pivot": 0.5,
+   "dist_pivot": 0.8,
    "rs": 99,
    "score": 70,
    "stage": "2",
    "base_no": 1,
    "warnings": [
-    "Extended 61% above the 50-day line"
+    "Extended 58% above the 50-day line"
    ],
    "ff": {
     "data": true,
@@ -121,7 +249,7 @@
     "edge": false
    },
    "gap": {
-    "days_ago": 15,
+    "days_ago": 16,
     "pct": 79.4,
     "vol_mult": 24.6,
     "held": true
@@ -163,7 +291,7 @@
      {
       "check": "Supply and ownership",
       "result": "PASS",
-      "finding": "Share count -2.0% a year over 4 yr; institutions hold 27%"
+      "finding": "Share count -2.0% a year over 4 yr; institutions hold 32%"
      },
      {
       "check": "Balance sheet",
@@ -217,10 +345,10 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "58W 69/1 12T",
+   "as_of": "2026-12-09",
+   "footprint": "58W 69/1 13T",
    "next_earnings": "2025-08-20",
-   "priority": 2
+   "priority": 3
   },
   {
    "code": "HAS",
@@ -311,7 +439,7 @@
    "as_of": "2026-12-08",
    "footprint": "3W 13/4 2T",
    "next_earnings": "2027-02-09",
-   "priority": 3
+   "priority": 4
   },
   {
    "code": "MAR",
@@ -402,7 +530,7 @@
    "as_of": "2026-12-08",
    "footprint": "5W 6/2 3T",
    "next_earnings": "2027-02-09",
-   "priority": 4
+   "priority": 5
   },
   {
    "code": "TRGP",
@@ -493,7 +621,7 @@
    "as_of": "2026-12-08",
    "footprint": "5W 17/9 2T",
    "next_earnings": "2027-02-18",
-   "priority": 5
+   "priority": 6
   },
   {
    "code": "HLT",
@@ -584,7 +712,7 @@
    "as_of": "2026-12-08",
    "footprint": "4W 7/2 2T",
    "next_earnings": "2027-02-10",
-   "priority": 6
+   "priority": 7
   },
   {
    "code": "MA",
@@ -675,7 +803,7 @@
    "as_of": "2026-12-08",
    "footprint": "4W 8/3 2T",
    "next_earnings": "2027-01-28",
-   "priority": 7
+   "priority": 8
   },
   {
    "code": "MSGK",
@@ -768,7 +896,7 @@
    "as_of": "2026-12-08",
    "footprint": "4W 10/7 2T",
    "next_earnings": "2027-02-09",
-   "priority": 8
+   "priority": 9
   },
   {
    "code": "DBX",
@@ -859,7 +987,7 @@
    "as_of": "2026-12-08",
    "footprint": "5W 17/7 2T",
    "next_earnings": "2027-02-18",
-   "priority": 9
+   "priority": 10
   },
   {
    "code": "OUT",
@@ -952,132 +1080,6 @@
    "as_of": "2026-12-08",
    "footprint": "29W 20/9 3T",
    "next_earnings": "2027-02-25",
-   "priority": 10
-  },
-  {
-   "code": "BNZ",
-   "symbol": "BNZ.AX",
-   "name": "BENZ MINING CORP.",
-   "industry": "Materials",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 4.36,
-   "pivot": 4.35,
-   "dist_pivot": 0.2,
-   "rs": 98,
-   "score": 49,
-   "stage": "2",
-   "base_no": 2,
-   "warnings": [],
-   "ff": {
-    "data": false,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": true,
-    "edge": false
-   },
-   "gap": {
-    "days_ago": 116,
-    "pct": 6.2,
-    "vol_mult": 2.2,
-    "held": true
-   },
-   "buy": {
-    "trigger": 4.35,
-    "max": 4.5675,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "No data",
-    "why": "Yahoo has no earnings or sales figures: check the announcements yourself",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "n/a",
-      "finding": "No EPS history from Yahoo"
-     },
-     {
-      "check": "Sales",
-      "result": "n/a",
-      "finding": "No sales history from Yahoo"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "n/a",
-      "finding": "No margin history from Yahoo"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Apr 2026: operating cash flow -A$33M vs net profit -A$40M"
-     },
-     {
-      "check": "Surprises",
-      "result": "n/a",
-      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count +28.3% a year over 3 yr (heavy dilution); institutions hold 37%; no insider buying or selling in 180 days"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash A$81M, debt A$107k: net cash A$81M; burning A$33M a year, about 29 months of cash; ROE -152%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Last reported 2025-03-17; next date not set yet"
-     },
-     {
-      "check": "Announcements",
-      "result": "PASS",
-      "finding": "No capital raise, halt or offering in the last 30 days (5 checked)"
-     }
-    ],
-    "fails": 1,
-    "cautions": 1
-   },
-   "news": {
-    "items": [
-     {
-      "date": "2026-12-08",
-      "text": "Becoming a substantial holder",
-      "tag": null
-     },
-     {
-      "date": "2026-12-07",
-      "text": "Icon Repeats Down Plunge, Driving Major Expansion",
-      "tag": "price-sensitive"
-     },
-     {
-      "date": "2026-12-07",
-      "text": "Statement of CDIs on issue - BNZ",
-      "tag": null
-     },
-     {
-      "date": "2026-11-13",
-      "text": "Notice of Annual General Meeting/Proxy Form",
-      "tag": null
-     },
-     {
-      "date": "2026-11-12",
-      "text": "Late Lodgement and Correction - Appendix 3Y",
-      "tag": null
-     }
-    ],
-    "url": "https://www.asx.com.au/markets/company/BNZ",
-    "note": "Latest 5 ASX announcements"
-   },
-   "market": "ASX",
-   "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "10W 40/10 5T",
-   "next_earnings": "2025-03-17",
    "priority": 11
   },
   {
@@ -1272,17 +1274,146 @@
    "priority": 13
   },
   {
+   "code": "CDA",
+   "symbol": "CDA.AX",
+   "name": "CODAN LIMITED",
+   "industry": "Technology Hardware & Equipment",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 60.92,
+   "pivot": 62.87,
+   "dist_pivot": -3.1,
+   "rs": 97,
+   "score": 60,
+   "stage": "2",
+   "base_no": 9,
+   "warnings": [
+    "Climax-style run: +25% in 3 weeks, 8 of last 10 days up",
+    "Late-stage base (\u2248 base 9): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 7,
+    "pct": 10.0,
+    "vol_mult": 2.2,
+    "held": true
+   },
+   "buy": {
+    "trigger": 62.87,
+    "max": 66.0135,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Earnings isn't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Latest earnings +81% on a year earlier (Yahoo summary only, no history to confirm)"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (annual): Jun 2024 +21%, Jun 2025 +22%, Jun 2026 +30%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 20.0% in FY Jun 2026 vs 15.3% in FY Jun 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "n/a",
+      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count +0.1% a year over 3 yr; institutions hold 17% (little sponsorship); 1 bought on market (A$0k)"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash A$51M, debt A$57M: net debt A$7M; ROE 31%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-18, 71 days away"
+     },
+     {
+      "check": "Announcements",
+      "result": "PASS",
+      "finding": "No capital raise, halt or offering in the last 30 days (1 checked)"
+     }
+    ],
+    "fails": 0,
+    "cautions": 2
+   },
+   "news": {
+    "items": [
+     {
+      "date": "2026-11-29",
+      "text": "Trading Update",
+      "tag": "price-sensitive"
+     },
+     {
+      "date": "2026-11-08",
+      "text": "Acquisition Announcement",
+      "tag": "price-sensitive"
+     },
+     {
+      "date": "2026-11-03",
+      "text": "Change of Director's Interest Notice",
+      "tag": null
+     },
+     {
+      "date": "2026-11-03",
+      "text": "Notification regarding unquoted securities - CDA",
+      "tag": null
+     },
+     {
+      "date": "2026-11-01",
+      "text": "Director Appointment/Resignation",
+      "tag": null
+     }
+    ],
+    "url": "https://www.asx.com.au/markets/company/CDA",
+    "note": "Latest 5 ASX announcements"
+   },
+   "market": "ASX",
+   "currency": "A$",
+   "as_of": "2026-12-09",
+   "footprint": "10W 32/6 2T",
+   "next_earnings": "2027-02-18",
+   "priority": 14
+  },
+  {
    "code": "SHA",
    "symbol": "SHA.AX",
    "name": "SHAPE AUSTRALIA CORPORATION LIMITED",
    "industry": "Capital Goods",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 7.42,
+   "price": 7.38,
    "pivot": 7.59,
-   "dist_pivot": -2.2,
-   "rs": 71,
-   "score": 42,
+   "dist_pivot": -2.8,
+   "rs": 72,
+   "score": 44,
    "stage": "2",
    "base_no": 7,
    "warnings": [
@@ -1298,7 +1429,7 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 79,
+    "days_ago": 80,
     "pct": 8.0,
     "vol_mult": 3.5,
     "held": true
@@ -1394,10 +1525,10 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "9W 27/10 4T",
+   "as_of": "2026-12-09",
+   "footprint": "9W 27/3 5T",
    "next_earnings": null,
-   "priority": 14
+   "priority": 15
   },
   {
    "code": "VSTS",
@@ -1495,7 +1626,7 @@
    "as_of": "2026-12-08",
    "footprint": "20W 29/5 5T",
    "next_earnings": "2027-01-28",
-   "priority": 15
+   "priority": 16
   },
   {
    "code": "NEO",
@@ -1591,132 +1722,6 @@
    "as_of": "2026-12-08",
    "footprint": "9W 29/6 3T",
    "next_earnings": "2027-02-16",
-   "priority": 16
-  },
-  {
-   "code": "XYZ",
-   "symbol": "XYZ.AX",
-   "name": "BLOCK, INC.",
-   "industry": "Financial Services",
-   "status": "Buy-ready",
-   "setup": "VCP",
-   "price": 118.47,
-   "pivot": 121.53,
-   "dist_pivot": -2.5,
-   "rs": 80,
-   "score": 61,
-   "stage": "2",
-   "base_no": 2,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": true,
-    "code33": false,
-    "gap": true,
-    "edge": true
-   },
-   "gap": {
-    "days_ago": 24,
-    "pct": 6.3,
-    "vol_mult": 5.2,
-    "held": true
-   },
-   "buy": {
-    "trigger": 121.53,
-    "max": 127.6065,
-    "grade": "A"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Sales isn't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 -8%, May 2026 +52%, Aug 2026 +64%, Nov 2026 +109%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +10%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 8.4% in Sep 2026 vs 7.5% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow A$2.58B vs net profit A$1.31B. Inventory +51% vs sales 0%"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: 0%, +25%, +17%, +10%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +0.1% a year over 3 yr; institutions hold 9% (little sponsorship)"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash A$11.96B, debt A$8.97B: net cash A$3.00B; ROE 2%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Last reported 2025-07-30; next date not set yet"
-     },
-     {
-      "check": "Announcements",
-      "result": "CAUTION",
-      "finding": "Capital raise or new shares: Disclosure Document - Block, Inc. - Options Prospectus (2026-12-01)"
-     }
-    ],
-    "fails": 0,
-    "cautions": 4
-   },
-   "news": {
-    "items": [
-     {
-      "date": "2026-12-06",
-      "text": "Block, Inc. - Form 8-K (Closing)",
-      "tag": null
-     },
-     {
-      "date": "2026-12-03",
-      "text": "Statement of CDIs on issue - XYZ",
-      "tag": null
-     },
-     {
-      "date": "2026-12-01",
-      "text": "Block, Inc. - PR (Senior Notes Launch PR)",
-      "tag": null
-     },
-     {
-      "date": "2026-12-01",
-      "text": "Block, Inc. - PR (Convertible Notes Pricing PR)",
-      "tag": null
-     },
-     {
-      "date": "2026-12-01",
-      "text": "Disclosure Document - Block, Inc. - Options Prospectus",
-      "tag": null
-     }
-    ],
-    "url": "https://www.asx.com.au/markets/company/XYZ",
-    "note": "Latest 5 ASX announcements"
-   },
-   "market": "ASX",
-   "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "4W 17/5 2T",
-   "next_earnings": "2025-07-30",
    "priority": 17
   },
   {
@@ -1912,15 +1917,141 @@
    "priority": 19
   },
   {
+   "code": "XYZ",
+   "symbol": "XYZ.AX",
+   "name": "BLOCK, INC.",
+   "industry": "Financial Services",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 117.12,
+   "pivot": 121.53,
+   "dist_pivot": -3.6,
+   "rs": 77,
+   "score": 57,
+   "stage": "2",
+   "base_no": 2,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": true,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 25,
+    "pct": 6.3,
+    "vol_mult": 5.2,
+    "held": true
+   },
+   "buy": {
+    "trigger": 121.53,
+    "max": 127.6065,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Sales isn't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 -8%, May 2026 +52%, Aug 2026 +64%, Nov 2026 +109%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +10%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 8.4% in Sep 2026 vs 7.5% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "CAUTION",
+      "finding": "FY to Dec 2025: operating cash flow A$2.58B vs net profit A$1.31B. Inventory +51% vs sales 0%"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: 0%, +25%, +17%, +10%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count +0.1% a year over 3 yr; institutions hold 10% (little sponsorship)"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash A$11.96B, debt A$8.97B: net cash A$3.00B; ROE 2%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Last reported 2025-07-30; next date not set yet"
+     },
+     {
+      "check": "Announcements",
+      "result": "CAUTION",
+      "finding": "Capital raise or new shares: Disclosure Document - Block, Inc. - Options Prospectus (2026-12-01)"
+     }
+    ],
+    "fails": 0,
+    "cautions": 4
+   },
+   "news": {
+    "items": [
+     {
+      "date": "2026-12-06",
+      "text": "Block, Inc. - Form 8-K (Closing)",
+      "tag": null
+     },
+     {
+      "date": "2026-12-03",
+      "text": "Statement of CDIs on issue - XYZ",
+      "tag": null
+     },
+     {
+      "date": "2026-12-01",
+      "text": "Block, Inc. - PR (Senior Notes Launch PR)",
+      "tag": null
+     },
+     {
+      "date": "2026-12-01",
+      "text": "Block, Inc. - PR (Convertible Notes Pricing PR)",
+      "tag": null
+     },
+     {
+      "date": "2026-12-01",
+      "text": "Disclosure Document - Block, Inc. - Options Prospectus",
+      "tag": null
+     }
+    ],
+    "url": "https://www.asx.com.au/markets/company/XYZ",
+    "note": "Latest 5 ASX announcements"
+   },
+   "market": "ASX",
+   "currency": "A$",
+   "as_of": "2026-12-09",
+   "footprint": "4W 17/5 2T",
+   "next_earnings": "2025-07-30",
+   "priority": 20
+  },
+  {
    "code": "DDR",
    "symbol": "DDR.AX",
    "name": "DICKER DATA LIMITED",
    "industry": "Technology Hardware & Equipment",
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
-   "price": 14.64,
-   "pivot": 14.69,
-   "dist_pivot": -0.3,
+   "price": 14.7,
+   "pivot": 14.9,
+   "dist_pivot": -1.3,
    "rs": 89,
    "score": 44,
    "stage": "2",
@@ -1936,14 +2067,14 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 72,
+    "days_ago": 73,
     "pct": 10.6,
     "vol_mult": 2.9,
     "held": true
    },
    "buy": {
-    "trigger": 14.69,
-    "max": 15.4245,
+    "trigger": 14.9,
+    "max": 15.645,
     "grade": "A"
    },
    "checks": {
@@ -2002,6 +2133,11 @@
    "news": {
     "items": [
      {
+      "date": "2026-12-09",
+      "text": "UPDATE ON NON-EXECUTIVE DIRECTOR APPOINTMENT",
+      "tag": null
+     },
+     {
       "date": "2026-11-30",
       "text": "Application for quotation of securities - DDR",
       "tag": null
@@ -2020,11 +2156,6 @@
       "date": "2026-11-16",
       "text": "Update - Dividend/Distribution - DDR",
       "tag": null
-     },
-     {
-      "date": "2026-11-11",
-      "text": "ZSP: Vault Minerals Ltd to be removed from S&P/ASX 200 Index",
-      "tag": "price-sensitive"
      }
     ],
     "url": "https://www.asx.com.au/markets/company/DDR",
@@ -2032,10 +2163,10 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "footprint": "8W 20/13 1T",
    "next_earnings": "2025-08-28",
-   "priority": 20
+   "priority": 21
   },
   {
    "code": "SHV",
@@ -2044,9 +2175,9 @@
    "industry": "Food, Beverage & Tobacco",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 4.89,
+   "price": 4.91,
    "pivot": 5.123,
-   "dist_pivot": -4.5,
+   "dist_pivot": -4.2,
    "rs": 74,
    "score": 40,
    "stage": "2",
@@ -2062,7 +2193,7 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 10,
+    "days_ago": 11,
     "pct": 6.1,
     "vol_mult": 4.5,
     "held": true
@@ -2128,6 +2259,11 @@
    "news": {
     "items": [
      {
+      "date": "2026-12-09",
+      "text": "Ceasing to be a substantial holder",
+      "tag": "holder sold down"
+     },
+     {
       "date": "2026-12-08",
       "text": "Change in substantial holding",
       "tag": null
@@ -2146,11 +2282,6 @@
       "date": "2026-12-01",
       "text": "Notification of cessation of securities - SHV",
       "tag": null
-     },
-     {
-      "date": "2026-11-30",
-      "text": "Ceasing to be a substantial holder",
-      "tag": "holder sold down"
      }
     ],
     "url": "https://www.asx.com.au/markets/company/SHV",
@@ -2158,91 +2289,86 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "footprint": "13W 26/7 2T",
    "next_earnings": null,
-   "priority": 21
+   "priority": 22
   },
   {
-   "code": "AVH",
-   "symbol": "AVH.AX",
-   "name": "AVITA MEDICAL INC.",
-   "industry": "Pharmaceuticals, Biotechnology & Life Sciences",
+   "code": "GNG",
+   "symbol": "GNG.AX",
+   "name": "GR ENGINEERING SERVICES LIMITED",
+   "industry": "Materials",
    "status": "Buy-ready",
-   "setup": "VCP",
-   "price": 4.88,
-   "pivot": 5.1,
-   "dist_pivot": -4.3,
-   "rs": 99,
-   "score": 78,
+   "setup": "cheat (3-C)",
+   "price": 7.3,
+   "pivot": 7.425,
+   "dist_pivot": -1.7,
+   "rs": 94,
+   "score": 45,
    "stage": "2",
-   "base_no": 1,
+   "base_no": 8,
    "warnings": [
-    "Largest one-day drop in 6 months happened in the last 2 weeks"
+    "Late-stage base (\u2248 base 8): treat as a trade, sell into strength"
    ],
    "ff": {
     "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
     "code33": false,
-    "gap": true,
+    "gap": false,
     "edge": false
    },
-   "gap": {
-    "days_ago": 29,
-    "pct": 5.9,
-    "vol_mult": 2.3,
-    "held": true
-   },
+   "gap": null,
    "buy": {
-    "trigger": 5.1,
-    "max": 5.355,
+    "trigger": 7.425,
+    "max": 7.7963,
     "grade": "B"
    },
    "checks": {
-    "verdict": "Fail",
-    "why": "Fails on balance sheet",
+    "verdict": "Mixed",
+    "why": "Earnings and sales aren't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
-      "result": "n/a",
-      "finding": "No EPS history from Yahoo"
+      "result": "CAUTION",
+      "finding": "Latest earnings +76% on a year earlier (Yahoo summary only, no history to confirm)"
      },
      {
       "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +53%"
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (annual): Jun 2024 -23%, Jun 2025 +13%, Jun 2026 +3%"
      },
      {
       "check": "Margins and Code 33",
       "result": "PASS",
-      "finding": "Expanding. Net margin -23.8% in Sep 2026 vs -77.3% in Sep 2025"
+      "finding": "Expanding. Net margin 7.9% in FY Jun 2026 vs 7.1% in FY Jun 2025"
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow -A$31M vs net profit -A$49M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
-      "result": "FAIL",
-      "finding": "Missed estimates last report. Last reports vs estimates: +18%, -15%, +35%, -25%"
+      "result": "n/a",
+      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
      },
      {
       "check": "Supply and ownership",
       "result": "CAUTION",
-      "finding": "Share count +6.6% a year over 3 yr (dilution); institutions hold 0% (little sponsorship); no insider buying or selling in 180 days"
+      "finding": "Share count +1.8% a year over 3 yr; institutions hold 5% (little sponsorship); no insider buying or selling in 180 days"
      },
      {
       "check": "Balance sheet",
-      "result": "FAIL",
-      "finding": "Cash A$18M, debt A$46M: net debt A$28M; burning A$31M a year, about 7 months of cash; a capital raise looks likely"
+      "result": "PASS",
+      "finding": "Cash A$88M, debt A$10M: net cash A$78M; ROE 54%"
      },
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Last reported 2025-08-06; next date not set yet"
+      "finding": "Last reported 2025-08-20; next date not set yet"
      },
      {
       "check": "Announcements",
@@ -2250,46 +2376,46 @@
       "finding": "No capital raise, halt or offering in the last 30 days (5 checked)"
      }
     ],
-    "fails": 2,
-    "cautions": 1
+    "fails": 0,
+    "cautions": 3
    },
    "news": {
     "items": [
      {
-      "date": "2026-12-04",
-      "text": "Notification regarding unquoted securities - AVH",
+      "date": "2026-11-25",
+      "text": "Results of Annual General Meeting",
+      "tag": "results"
+     },
+     {
+      "date": "2026-11-24",
+      "text": "FY26 Annual General Meeting Presentation",
+      "tag": "price-sensitive"
+     },
+     {
+      "date": "2026-11-23",
+      "text": "Notification regarding unquoted securities - GNG",
       "tag": null
      },
      {
-      "date": "2026-12-04",
-      "text": "Notification regarding unquoted securities - AVH",
+      "date": "2026-11-16",
+      "text": "AGM Webcast Notification",
       "tag": null
      },
      {
-      "date": "2026-12-03",
-      "text": "Notification regarding unquoted securities - AVH",
-      "tag": null
-     },
-     {
-      "date": "2026-12-03",
-      "text": "Notification of cessation of securities - AVH",
-      "tag": null
-     },
-     {
-      "date": "2026-12-02",
-      "text": "Change of Director's Interest Notice",
+      "date": "2026-11-12",
+      "text": "Cleansing Notice",
       "tag": null
      }
     ],
-    "url": "https://www.asx.com.au/markets/company/AVH",
+    "url": "https://www.asx.com.au/markets/company/GNG",
     "note": "Latest 5 ASX announcements"
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "4W 15/9 2T",
-   "next_earnings": "2025-08-06",
-   "priority": 22
+   "as_of": "2026-12-09",
+   "footprint": "8W 28/26 1T",
+   "next_earnings": "2025-08-20",
+   "priority": 23
   },
   {
    "code": "GL1",
@@ -2298,11 +2424,11 @@
    "industry": "Materials",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 0.98,
+   "price": 0.97,
    "pivot": 1.0,
-   "dist_pivot": -2.0,
+   "dist_pivot": -3.0,
    "rs": 98,
-   "score": 62,
+   "score": 63,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -2316,7 +2442,7 @@
     "edge": false
    },
    "gap": {
-    "days_ago": 55,
+    "days_ago": 56,
     "pct": 57.9,
     "vol_mult": 14.4,
     "held": true
@@ -2412,10 +2538,138 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "11W 20/2 3T",
+   "as_of": "2026-12-09",
+   "footprint": "11W 20/4 3T",
    "next_earnings": null,
-   "priority": 23
+   "priority": 24
+  },
+  {
+   "code": "SBM",
+   "symbol": "SBM.AX",
+   "name": "ST BARBARA LIMITED",
+   "industry": "Materials",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 0.835,
+   "pivot": 0.8525,
+   "dist_pivot": -2.1,
+   "rs": 92,
+   "score": 61,
+   "stage": "2",
+   "base_no": 2,
+   "warnings": [
+    "Climax-style run: +29% in 3 weeks, 9 of last 10 days up"
+   ],
+   "ff": {
+    "data": false,
+    "eps": false,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": false
+   },
+   "gap": {
+    "days_ago": 64,
+    "pct": 19.2,
+    "vol_mult": 5.8,
+    "held": true
+   },
+   "buy": {
+    "trigger": 0.8525,
+    "max": 0.8951,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "No data",
+    "why": "Yahoo has no earnings or sales figures: check the announcements yourself",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "n/a",
+      "finding": "No EPS history from Yahoo"
+     },
+     {
+      "check": "Sales",
+      "result": "n/a",
+      "finding": "No sales history from Yahoo"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 13508.4% in FY Jun 2026 vs -24.1% in FY Jun 2024"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "n/a",
+      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count +10.4% a year over 4 yr (dilution); institutions hold 50%; no insider buying or selling in 180 days"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash A$393M, debt A$2M: net cash A$391M; ROE -4%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-18, 71 days away"
+     },
+     {
+      "check": "Announcements",
+      "result": "PASS",
+      "finding": "No capital raise, halt or offering in the last 30 days (5 checked)"
+     }
+    ],
+    "fails": 0,
+    "cautions": 1
+   },
+   "news": {
+    "items": [
+     {
+      "date": "2026-12-09",
+      "text": "Update - Notification of buy-back - SBM",
+      "tag": null
+     },
+     {
+      "date": "2026-12-08",
+      "text": "Update - Notification of buy-back - SBM",
+      "tag": null
+     },
+     {
+      "date": "2026-12-02",
+      "text": "Update - Notification of buy-back - SBM",
+      "tag": null
+     },
+     {
+      "date": "2026-12-01",
+      "text": "Update - Notification of buy-back - SBM",
+      "tag": null
+     },
+     {
+      "date": "2026-11-29",
+      "text": "IAAC Decision and Provincial Permitting Update",
+      "tag": "price-sensitive"
+     }
+    ],
+    "url": "https://www.asx.com.au/markets/company/SBM",
+    "note": "Latest 5 ASX announcements"
+   },
+   "market": "ASX",
+   "currency": "A$",
+   "as_of": "2026-12-09",
+   "footprint": "6W 28/4 2T",
+   "next_earnings": "2027-02-18",
+   "priority": 25
   },
   {
    "code": "CGF",
@@ -2424,11 +2678,11 @@
    "industry": "Financial Services",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 11.84,
+   "price": 11.83,
    "pivot": 12.0,
-   "dist_pivot": -1.3,
-   "rs": 91,
-   "score": 60,
+   "dist_pivot": -1.4,
+   "rs": 88,
+   "score": 57,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -2442,7 +2696,7 @@
     "edge": false
    },
    "gap": {
-    "days_ago": 36,
+    "days_ago": 37,
     "pct": 12.3,
     "vol_mult": 4.1,
     "held": true
@@ -2484,7 +2738,7 @@
      {
       "check": "Supply and ownership",
       "result": "PASS",
-      "finding": "Share count +0.0% a year over 3 yr; institutions hold 48%; no insider buying or selling in 180 days"
+      "finding": "Share count +0.0% a year over 3 yr; institutions hold 49%; no insider buying or selling in 180 days"
      },
      {
       "check": "Balance sheet",
@@ -2494,7 +2748,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-11, 65 days away"
+      "finding": "Next results 2027-02-11, 64 days away"
      },
      {
       "check": "Announcements",
@@ -2507,6 +2761,16 @@
    },
    "news": {
     "items": [
+     {
+      "date": "2026-12-09",
+      "text": "Change in substantial holding from CGF",
+      "tag": null
+     },
+     {
+      "date": "2026-12-09",
+      "text": "Change in substantial holding",
+      "tag": null
+     },
      {
       "date": "2026-12-02",
       "text": "Becoming a substantial holder from CGF",
@@ -2521,16 +2785,6 @@
       "date": "2026-11-30",
       "text": "Change in substantial holding from CGF",
       "tag": null
-     },
-     {
-      "date": "2026-11-29",
-      "text": "Dividend/Distribution - CGFPD",
-      "tag": null
-     },
-     {
-      "date": "2026-11-29",
-      "text": "Challenger receives updated offer, grants due diligence",
-      "tag": "price-sensitive"
      }
     ],
     "url": "https://www.asx.com.au/markets/company/CGF",
@@ -2538,10 +2792,10 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "footprint": "4W 7/2 2T",
    "next_earnings": "2027-02-11",
-   "priority": 24
+   "priority": 26
   },
   {
    "code": "AUC",
@@ -2553,8 +2807,8 @@
    "price": 1.345,
    "pivot": 1.355,
    "dist_pivot": -0.7,
-   "rs": 81,
-   "score": 53,
+   "rs": 84,
+   "score": 57,
    "stage": "2",
    "base_no": 1,
    "warnings": [],
@@ -2568,7 +2822,7 @@
     "edge": false
    },
    "gap": {
-    "days_ago": 78,
+    "days_ago": 79,
     "pct": 4.7,
     "vol_mult": 16.5,
     "held": true
@@ -2610,7 +2864,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count +33.6% a year over 3 yr (heavy dilution); institutions hold 46%"
+      "finding": "Share count +33.6% a year over 3 yr (heavy dilution); institutions hold 46%; no insider buying or selling in 180 days"
      },
      {
       "check": "Balance sheet",
@@ -2634,6 +2888,16 @@
    "news": {
     "items": [
      {
+      "date": "2026-12-09",
+      "text": "Ceasing to be a substantial holder",
+      "tag": "holder sold down"
+     },
+     {
+      "date": "2026-12-08",
+      "text": "Final Outcome for Allocation of Scheme Consideration",
+      "tag": "price-sensitive"
+     },
+     {
       "date": "2026-12-08",
       "text": "Change in substantial holding",
       "tag": null
@@ -2647,16 +2911,6 @@
       "date": "2026-12-03",
       "text": "Change of Director's Interest Notice - Turner",
       "tag": null
-     },
-     {
-      "date": "2026-12-03",
-      "text": "Change of Director's Interest Notice - Goldstone",
-      "tag": null
-     },
-     {
-      "date": "2026-12-03",
-      "text": "Change of Director's Interest Notice - Dorward",
-      "tag": null
      }
     ],
     "url": "https://www.asx.com.au/markets/company/AUC",
@@ -2664,10 +2918,138 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "14W 24/1 2T",
+   "as_of": "2026-12-09",
+   "footprint": "15W 24/1 3T",
    "next_earnings": "2025-07-29",
-   "priority": 25
+   "priority": 27
+  },
+  {
+   "code": "CGS",
+   "symbol": "CGS.AX",
+   "name": "COGSTATE LTD",
+   "industry": "Health Care Equipment & Services",
+   "status": "Buy-ready",
+   "setup": "cheat (3-C)",
+   "price": 3.8,
+   "pivot": 3.92,
+   "dist_pivot": -3.1,
+   "rs": 96,
+   "score": 52,
+   "stage": "2",
+   "base_no": 8,
+   "warnings": [
+    "Late-stage base (\u2248 base 8): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": false,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": false
+   },
+   "gap": {
+    "days_ago": 42,
+    "pct": 4.1,
+    "vol_mult": 2.1,
+    "held": true
+   },
+   "buy": {
+    "trigger": 3.92,
+    "max": 4.116,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Earnings and sales aren't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Latest earnings +18% on a year earlier (Yahoo summary only, no history to confirm)"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (annual): Jun 2024 +7%, Jun 2025 +17%, Jun 2026 +15%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "CAUTION",
+      "finding": "Flat. Net margin 20.4% in FY Jun 2026 vs 20.0% in FY Jun 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "n/a",
+      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "CAUTION",
+      "finding": "Share count -0.6% a year over 3 yr; institutions hold 15% (little sponsorship); 1 bought on market (A$37k)"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash A$35M, debt A$359k: net cash A$34M; ROE 22%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-18, 71 days away"
+     },
+     {
+      "check": "Announcements",
+      "result": "PASS",
+      "finding": "No capital raise, halt or offering in the last 30 days"
+     }
+    ],
+    "fails": 0,
+    "cautions": 4
+   },
+   "news": {
+    "items": [
+     {
+      "date": "2026-11-01",
+      "text": "Change of Director's Interest Notice - BOC",
+      "tag": null
+     },
+     {
+      "date": "2026-11-01",
+      "text": "Notification regarding unquoted securities - CGS",
+      "tag": null
+     },
+     {
+      "date": "2026-10-29",
+      "text": "Change of Director's Interest Notice - BOC",
+      "tag": null
+     },
+     {
+      "date": "2026-10-28",
+      "text": "Application for quotation of securities - CGS",
+      "tag": null
+     },
+     {
+      "date": "2026-10-26",
+      "text": "Change of Director's Interest Notice - DI",
+      "tag": null
+     }
+    ],
+    "url": "https://www.asx.com.au/markets/company/CGS",
+    "note": "Latest 5 ASX announcements"
+   },
+   "market": "ASX",
+   "currency": "A$",
+   "as_of": "2026-12-09",
+   "footprint": "8W 19/15 3T",
+   "next_earnings": "2027-02-18",
+   "priority": 28
   },
   {
    "code": "LGF",
@@ -2676,11 +3058,11 @@
    "industry": "Not Applic",
    "status": "Buy-ready",
    "setup": "VCP",
-   "price": 2.24,
+   "price": 2.27,
    "pivot": 2.28,
-   "dist_pivot": -1.8,
-   "rs": 74,
-   "score": 38,
+   "dist_pivot": -0.4,
+   "rs": 76,
+   "score": 40,
    "stage": "2",
    "base_no": 2,
    "warnings": [
@@ -2757,6 +3139,11 @@
    "news": {
     "items": [
      {
+      "date": "2026-12-08",
+      "text": "Weekly Net Tangible Asset Backing",
+      "tag": null
+     },
+     {
       "date": "2026-12-02",
       "text": "Monthly Net Tangible Asset Backing",
       "tag": null
@@ -2775,11 +3162,6 @@
       "date": "2026-11-17",
       "text": "Weekly Net Tangible Asset Backing",
       "tag": null
-     },
-     {
-      "date": "2026-11-10",
-      "text": "Weekly Net Tangible Asset Backing",
-      "tag": null
      }
     ],
     "url": "https://www.asx.com.au/markets/company/LGF",
@@ -2787,131 +3169,10 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "15W 18/4 2T",
+   "as_of": "2026-12-09",
+   "footprint": "16W 18/4 2T",
    "next_earnings": null,
-   "priority": 26
-  },
-  {
-   "code": "AUB",
-   "symbol": "AUB.AX",
-   "name": "AUB GROUP LIMITED",
-   "industry": "Insurance",
-   "status": "Buy-ready",
-   "setup": "cheat (3-C)",
-   "price": 33.26,
-   "pivot": 33.745,
-   "dist_pivot": -1.4,
-   "rs": 85,
-   "score": 35,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 33.745,
-    "max": 35.4322,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on earnings, margins and code 33",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "FAIL",
-      "finding": "Latest earnings -60% on a year earlier (Yahoo summary only, no history to confirm)"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (annual): Jun 2024 +27%, Jun 2025 +10%, Jun 2026 +5%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "FAIL",
-      "finding": "Being squeezed. Net margin 8.8% in FY Jun 2026 vs 17.4% in FY Jun 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "n/a",
-      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "CAUTION",
-      "finding": "Share count +6.4% a year over 3 yr (dilution); institutions hold 48%; no insider buying or selling in 180 days"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash A$1.31B, debt A$1.20B: net cash A$112M; ROE 6%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-23, 77 days away"
-     },
-     {
-      "check": "Announcements",
-      "result": "PASS",
-      "finding": "No capital raise, halt or offering in the last 30 days (4 checked)"
-     }
-    ],
-    "fails": 2,
-    "cautions": 2
-   },
-   "news": {
-    "items": [
-     {
-      "date": "2026-11-12",
-      "text": "Final Director's Interest Notice - Andrew Kendrick",
-      "tag": null
-     },
-     {
-      "date": "2026-11-12",
-      "text": "2026 AGM - Results",
-      "tag": "results"
-     },
-     {
-      "date": "2026-11-11",
-      "text": "2026 AGM - Chair Address and CEO Address Including Outlook",
-      "tag": "price-sensitive"
-     },
-     {
-      "date": "2026-11-11",
-      "text": "2026 AGM - Presentation",
-      "tag": "price-sensitive"
-     },
-     {
-      "date": "2026-10-27",
-      "text": "Ceasing to be a substantial holder",
-      "tag": "holder sold down"
-     }
-    ],
-    "url": "https://www.asx.com.au/markets/company/AUB",
-    "note": "Latest 5 ASX announcements"
-   },
-   "market": "ASX",
-   "currency": "A$",
-   "as_of": "2026-12-08",
-   "footprint": "55W 45/12 18T",
-   "next_earnings": "2027-02-23",
-   "priority": 27
+   "priority": 29
   },
   {
    "code": "SDF",
@@ -2921,10 +3182,10 @@
    "status": "Buy-ready",
    "setup": "cheat (3-C)",
    "price": 5.81,
-   "pivot": 5.83,
-   "dist_pivot": -0.3,
-   "rs": 76,
-   "score": 35,
+   "pivot": 5.82,
+   "dist_pivot": -0.2,
+   "rs": 75,
+   "score": 34,
    "stage": "2",
    "base_no": 1,
    "warnings": [],
@@ -2939,8 +3200,8 @@
    },
    "gap": null,
    "buy": {
-    "trigger": 5.83,
-    "max": 6.1215,
+    "trigger": 5.82,
+    "max": 6.111,
     "grade": "B"
    },
    "checks": {
@@ -2975,7 +3236,7 @@
      {
       "check": "Supply and ownership",
       "result": "PASS",
-      "finding": "Share count +2.4% a year over 3 yr; institutions hold 57%; no insider buying or selling in 180 days"
+      "finding": "Share count +2.4% a year over 3 yr; institutions hold 66%; no insider buying or selling in 180 days"
      },
      {
       "check": "Balance sheet",
@@ -2985,7 +3246,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-24, 78 days away"
+      "finding": "Next results 2027-02-24, 77 days away"
      },
      {
       "check": "Announcements",
@@ -2998,6 +3259,16 @@
    },
    "news": {
     "items": [
+     {
+      "date": "2026-12-09",
+      "text": "Change in substantial holding",
+      "tag": null
+     },
+     {
+      "date": "2026-12-09",
+      "text": "Becoming a substantial holder",
+      "tag": null
+     },
      {
       "date": "2026-12-08",
       "text": "Change in substantial holding",
@@ -3012,16 +3283,6 @@
       "date": "2026-12-03",
       "text": "Update on Scheme of Arrangement",
       "tag": null
-     },
-     {
-      "date": "2026-11-27",
-      "text": "Results of Scheme Meeting",
-      "tag": "price-sensitive"
-     },
-     {
-      "date": "2026-11-26",
-      "text": "Scheme Meeting Chair's Address and Presentation",
-      "tag": "price-sensitive"
      }
     ],
     "url": "https://www.asx.com.au/markets/company/SDF",
@@ -3029,10 +3290,10 @@
    },
    "market": "ASX",
    "currency": "A$",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "footprint": "57W 41/1 22T",
    "next_earnings": "2027-02-24",
-   "priority": 28
+   "priority": 30
   }
  ]
 }
