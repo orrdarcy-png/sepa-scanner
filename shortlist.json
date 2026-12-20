@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T00:54:40Z",
+ "generated": "2026-12-20T22:31:38Z",
  "stocks": [
   {
    "code": "RELY",
@@ -1686,7 +1686,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count +31.4% a year over 3 yr (heavy dilution); institutions hold 39%; 1 insider sold A$3M in 180 days (latest 2026-09-04), 0.11% of the company"
+      "finding": "Share count +31.4% a year over 3 yr (heavy dilution); institutions hold 39%; no insider buying or selling in 180 days"
      },
      {
       "check": "Balance sheet",
@@ -2369,7 +2369,7 @@
      {
       "check": "Supply and ownership",
       "result": "PASS",
-      "finding": "Share count +2.4% a year over 3 yr; institutions hold 73%; no insider buying or selling in 180 days"
+      "finding": "Share count +2.4% a year over 3 yr; institutions hold 72%; no insider buying or selling in 180 days"
      },
      {
       "check": "Balance sheet",
