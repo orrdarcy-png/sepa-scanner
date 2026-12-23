@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:09:00Z",
+ "generated": "2026-12-23T01:42:02Z",
  "stocks": [
   {
    "code": "SHA",
@@ -139,8 +139,8 @@
    "price": 304.07,
    "pivot": 295.62,
    "dist_pivot": 2.9,
-   "rs": 94,
-   "score": 71,
+   "rs": 95,
+   "score": 72,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -206,7 +206,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-10, 51 days away"
+      "finding": "Next results 2027-02-10, 50 days away"
      },
      {
       "check": "Filings",
@@ -220,7 +220,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "6W 14/8 2T",
    "next_earnings": "2027-02-10",
    "priority": 2
@@ -235,8 +235,8 @@
    "price": 102.0,
    "pivot": 101.14,
    "dist_pivot": 0.9,
-   "rs": 91,
-   "score": 69,
+   "rs": 89,
+   "score": 67,
    "stage": "2",
    "base_no": 1,
    "warnings": [],
@@ -287,7 +287,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count +0.8% a year over 3 yr; institutions hold 92% (over-owned); 3 insiders sold US$356M in 180 days (latest 2026-12-14), 6.64% of the company; 3 sold within 90 days of each other"
+      "finding": "Share count +0.8% a year over 3 yr; institutions hold 92% (over-owned); 3 insiders sold US$356M in 180 days (latest 2026-12-14), 6.72% of the company; 3 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
@@ -297,7 +297,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-24, 65 days away"
+      "finding": "Next results 2027-02-24, 64 days away"
      },
      {
       "check": "Filings",
@@ -311,7 +311,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "19W 27/9 3T",
    "next_earnings": "2027-02-24",
    "priority": 3
@@ -454,8 +454,8 @@
    "price": 134.36,
    "pivot": 131.92,
    "dist_pivot": 1.8,
-   "rs": 97,
-   "score": 66,
+   "rs": 98,
+   "score": 67,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -521,7 +521,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-04, 45 days away"
+      "finding": "Next results 2027-02-04, 44 days away"
      },
      {
       "check": "Filings",
@@ -535,7 +535,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "6W 12/7 2T",
    "next_earnings": "2027-02-04",
    "priority": 5
@@ -612,7 +612,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-10, 51 days away"
+      "finding": "Next results 2027-02-10, 50 days away"
      },
      {
       "check": "Filings",
@@ -626,7 +626,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "11W 19/9 3T",
    "next_earnings": "2027-02-10",
    "priority": 6
@@ -769,8 +769,8 @@
    "price": 641.9,
    "pivot": 640.64,
    "dist_pivot": 0.2,
-   "rs": 80,
-   "score": 51,
+   "rs": 77,
+   "score": 48,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -831,7 +831,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-08, 49 days away"
+      "finding": "Next results 2027-02-08, 48 days away"
      },
      {
       "check": "Filings",
@@ -845,7 +845,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "7W 15/7 2T",
    "next_earnings": "2027-02-08",
    "priority": 8
@@ -860,8 +860,8 @@
    "price": 269.62,
    "pivot": 267.0,
    "dist_pivot": 1.0,
-   "rs": 74,
-   "score": 39,
+   "rs": 76,
+   "score": 41,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -927,7 +927,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-04, 45 days away"
+      "finding": "Next results 2027-02-04, 44 days away"
      },
      {
       "check": "Filings",
@@ -941,7 +941,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "19W 20/8 4T",
    "next_earnings": "2027-02-04",
    "priority": 9
@@ -1025,7 +1025,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-26, 67 days away"
+      "finding": "Next results 2027-02-26, 66 days away"
      },
      {
       "check": "Filings",
@@ -1039,7 +1039,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "21W 26/10 6T",
    "next_earnings": "2027-02-26",
    "priority": 10
@@ -1054,8 +1054,8 @@
    "price": 122.97,
    "pivot": 128.47,
    "dist_pivot": -4.3,
-   "rs": 97,
-   "score": 64,
+   "rs": 96,
+   "score": 63,
    "stage": "2",
    "base_no": 4,
    "warnings": [
@@ -1113,7 +1113,7 @@
      {
       "check": "Supply and ownership",
       "result": "CAUTION",
-      "finding": "Share count -3.1% a year over 3 yr; institutions hold 90% (over-owned); 2 insiders sold US$84M in 180 days (latest 2026-08-19), 1.98% of the company"
+      "finding": "Share count -3.1% a year over 3 yr; institutions hold 90% (over-owned); 2 insiders sold US$84M in 180 days (latest 2026-08-19), 1.97% of the company"
      },
      {
       "check": "Balance sheet",
@@ -1123,7 +1123,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-24, 65 days away"
+      "finding": "Next results 2027-02-24, 64 days away"
      },
      {
       "check": "Filings",
@@ -1137,10 +1137,108 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "19W 26/9 4T",
    "next_earnings": "2027-02-24",
    "priority": 11
+  },
+  {
+   "code": "ABNB",
+   "symbol": "ABNB",
+   "name": "Airbnb",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 185.18,
+   "pivot": 191.56,
+   "dist_pivot": -3.3,
+   "rs": 90,
+   "score": 60,
+   "stage": "2",
+   "base_no": 4,
+   "warnings": [
+    "Late-stage base (\u2248 base 4): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": true,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 30,
+    "pct": 12.4,
+    "vol_mult": 2.9,
+    "held": true
+   },
+   "buy": {
+    "trigger": 191.56,
+    "max": 201.138,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Fails on supply and ownership",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 -23%, May 2026 +8%, Aug 2026 +33%, Nov 2026 +43%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +19%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 38.8% in Sep 2026 vs 33.6% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "CAUTION",
+      "finding": "FY to Dec 2025: operating cash flow US$4.65B vs net profit US$2.51B. Receivables +26% vs sales +10%"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: -16%, -14%, +10%, +11%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "FAIL",
+      "finding": "Share count -1.6% a year over 3 yr; institutions hold 92% (over-owned); 6 insiders sold US$808M in 180 days (latest 2026-12-15), 0.73% of the company; 6 sold within 90 days of each other"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "PASS",
+      "finding": "Cash US$11.01B, debt US$2.07B: net cash US$8.95B; ROE 36%"
+     },
+     {
+      "check": "Event risk",
+      "result": "PASS",
+      "finding": "Next results 2027-02-11, 51 days away"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 2
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-22",
+   "footprint": "6W 16/7 2T",
+   "next_earnings": "2027-02-11",
+   "priority": 12
   },
   {
    "code": "CPAY",
@@ -1209,7 +1307,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count -2.3% a year over 3 yr; institutions hold 100% (over-owned); 4 insiders sold US$199M in 180 days (latest 2026-11-24), 0.68% of the company; 4 sold within 90 days of each other"
+      "finding": "Share count -2.3% a year over 3 yr; institutions hold 100% (over-owned); 4 insiders sold US$199M in 180 days (latest 2026-11-24), 0.67% of the company; 4 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
@@ -1219,7 +1317,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-03, 44 days away"
+      "finding": "Next results 2027-02-03, 43 days away"
      },
      {
       "check": "Filings",
@@ -1233,107 +1331,9 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "6W 11/10 3T",
    "next_earnings": "2027-02-03",
-   "priority": 12
-  },
-  {
-   "code": "ABNB",
-   "symbol": "ABNB",
-   "name": "Airbnb",
-   "industry": "Hotels, Resorts & Cruise Lines",
-   "status": "Buy-ready",
-   "setup": "VCP",
-   "price": 185.18,
-   "pivot": 191.56,
-   "dist_pivot": -3.3,
-   "rs": 88,
-   "score": 59,
-   "stage": "2",
-   "base_no": 4,
-   "warnings": [
-    "Late-stage base (\u2248 base 4): treat as a trade, sell into strength"
-   ],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": true,
-    "code33": false,
-    "gap": true,
-    "edge": true
-   },
-   "gap": {
-    "days_ago": 30,
-    "pct": 12.4,
-    "vol_mult": 2.9,
-    "held": true
-   },
-   "buy": {
-    "trigger": 191.56,
-    "max": 201.138,
-    "grade": "A"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Fails on supply and ownership",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 -23%, May 2026 +8%, Aug 2026 +33%, Nov 2026 +43%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +19%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 38.8% in Sep 2026 vs 33.6% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow US$4.65B vs net profit US$2.51B. Receivables +26% vs sales +10%"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: -16%, -14%, +10%, +11%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "FAIL",
-      "finding": "Share count -1.6% a year over 3 yr; institutions hold 92% (over-owned); 6 insiders sold US$808M in 180 days (latest 2026-12-15), 0.73% of the company; 6 sold within 90 days of each other"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$11.01B, debt US$2.07B: net cash US$8.95B; ROE 36%"
-     },
-     {
-      "check": "Event risk",
-      "result": "PASS",
-      "finding": "Next results 2027-02-11, 52 days away"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 1,
-    "cautions": 2
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-21",
-   "footprint": "6W 16/7 2T",
-   "next_earnings": "2027-02-11",
    "priority": 13
   },
   {
@@ -1346,8 +1346,8 @@
    "price": 147.39,
    "pivot": 153.72,
    "dist_pivot": -4.1,
-   "rs": 89,
-   "score": 63,
+   "rs": 90,
+   "score": 64,
    "stage": "2",
    "base_no": 6,
    "warnings": [
@@ -1400,7 +1400,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count +8.2% a year over 3 yr (dilution); institutions hold 100% (over-owned); 3 insiders sold US$38M in 180 days (latest 2026-12-16), 0.39% of the company; 3 sold within 90 days of each other"
+      "finding": "Share count +8.2% a year over 3 yr (dilution); institutions hold 100% (over-owned); 3 insiders sold US$39M in 180 days (latest 2026-12-17), 0.40% of the company; 3 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
@@ -1410,7 +1410,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-25, 66 days away"
+      "finding": "Next results 2027-02-25, 65 days away"
      },
      {
       "check": "Filings",
@@ -1424,7 +1424,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "17W 25/5 2T",
    "next_earnings": "2027-02-25",
    "priority": 14
@@ -1491,7 +1491,7 @@
      {
       "check": "Supply and ownership",
       "result": "FAIL",
-      "finding": "Share count -4.5% a year over 3 yr; institutions hold 100% (over-owned); 10 insiders sold US$17M in 180 days (latest 2026-09-11), 0.60% of the company; 10 sold within 90 days of each other"
+      "finding": "Share count -4.5% a year over 3 yr; institutions hold 100% (over-owned); 10 insiders sold US$17M in 180 days (latest 2026-09-11), 0.59% of the company; 10 sold within 90 days of each other"
      },
      {
       "check": "Balance sheet",
@@ -1501,7 +1501,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-10, 51 days away"
+      "finding": "Next results 2027-02-10, 50 days away"
      },
      {
       "check": "Filings",
@@ -1515,7 +1515,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "13W 26/9 4T",
    "next_earnings": "2027-02-10",
    "priority": 15
@@ -1653,8 +1653,8 @@
    "price": 33.45,
    "pivot": 34.097,
    "dist_pivot": -1.9,
-   "rs": 74,
-   "score": 34,
+   "rs": 73,
+   "score": 33,
    "stage": "2",
    "base_no": 1,
    "warnings": [
@@ -1717,7 +1717,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-11, 52 days away"
+      "finding": "Next results 2027-02-11, 51 days away"
      },
      {
       "check": "Filings",
@@ -1731,7 +1731,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "63W 47/16 8T",
    "next_earnings": "2027-02-11",
    "priority": 17
@@ -1816,7 +1816,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-18, 59 days away"
+      "finding": "Next results 2027-02-18, 58 days away"
      },
      {
       "check": "Filings",
@@ -1830,7 +1830,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": null,
    "next_earnings": "2027-02-18",
    "priority": 18
@@ -1902,7 +1902,7 @@
      {
       "check": "Supply and ownership",
       "result": "CAUTION",
-      "finding": "Share count -1.2% a year over 3 yr; institutions hold 100% (over-owned); 2 insiders sold US$3M in 180 days (latest 2026-11-10), 0.00% of the company"
+      "finding": "Share count -1.2% a year over 3 yr; institutions hold 100% (over-owned); 2 insiders sold US$3M in 180 days (latest 2026-11-10), 0.01% of the company"
      },
      {
       "check": "Balance sheet",
@@ -1912,7 +1912,7 @@
      {
       "check": "Event risk",
       "result": "PASS",
-      "finding": "Next results 2027-02-10, 51 days away"
+      "finding": "Next results 2027-02-10, 50 days away"
      },
      {
       "check": "Filings",
@@ -1926,7 +1926,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "footprint": "5W 19/9 2T",
    "next_earnings": "2027-02-10",
    "priority": 19
