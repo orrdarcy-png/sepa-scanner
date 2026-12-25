@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T01:42:46Z",
+ "generated": "2026-12-25T14:55:34Z",
  "stocks": [
   {
    "code": "TPC",
@@ -161,7 +161,7 @@
      {
       "check": "Supply and ownership",
       "result": "PASS",
-      "finding": "Share count -2.0% a year over 4 yr; institutions hold 31%"
+      "finding": "Share count -2.0% a year over 4 yr; institutions hold 36%"
      },
      {
       "check": "Balance sheet",
