@@ -4,12 +4,13 @@ ASX: every listed company from the ASX's public company directory (includes
 listing date and GICS industry group, which we use for "youth" and group
 leadership). Falls back to universes/asx_fallback.txt if the download fails.
 
-US: S&P 500 + S&P 400 + S&P 600 from Wikipedia (large, mid and small caps).
+US: every company on NYSE, Nasdaq and NYSE American, with the S&P 1500 marked as the core group.
 """
 from __future__ import annotations
 
 import io
 import logging
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -78,25 +79,51 @@ def asx_universe() -> pd.DataFrame:
 WIKI_UA = {"User-Agent": "sepa-scanner/1.0 (personal stock screener; github.com) python-requests"}
 
 
+NOT_A_COMPANY = (r"\bWarrants?\b|\bRights?\b|\bUnits?\b|\bPreferred\b|\bPreference\b|\bNotes?\b|\bDebentures?\b|\bBonds?\b|"
+                 r"\bETNs?\b|\bETFs?\b|Acquisition Corp|Acquisition Co\b|Acquisition Holdings|Blank Check|"
+                 r"% Series|Subordinated|Closed[- ]End|\bCertificates?\b")
+
+
+def _tidy(name: str) -> str:
+    n = re.split(r" - |\bClass [A-Z]\b|\bCommon (?:Stock|Shares?)\b|\bOrdinary Shares?\b|\bAmerican Depositary\b", str(name))[0]
+    return n.strip(" ,-") or str(name)
+
+
+def _companies(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop warrants, units, preferreds, funds and blank-cheque shells; keep companies, REITs and ADRs."""
+    df = df[~df["name"].astype(str).str.contains(NOT_A_COMPANY, case=False, regex=True)].copy()
+    df["code"] = df["code"].astype(str).str.strip().str.upper().str.replace("/", ".", regex=False)
+    df = df[df["code"].str.fullmatch(r"[A-Z]{1,5}(\.[A-C])?")]
+    df["name"] = df["name"].map(_tidy)
+    return df.drop_duplicates("code")
+
+
+def _nasdaq_screener() -> pd.DataFrame:
+    """Every stock on NYSE, Nasdaq and NYSE American, with sector and industry (nasdaq.com's own screener)."""
+    r = requests.get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25&download=true",
+                     headers={**UA, "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com",
+                              "Referer": "https://www.nasdaq.com/"}, timeout=45)
+    r.raise_for_status()
+    t = pd.DataFrame(r.json()["data"]["rows"])
+    ind = t["industry"].where(t["industry"].astype(str).str.len() > 1, t["sector"])
+    t = t[~ind.astype(str).str.contains("Blank Checks", case=False)]
+    return _companies(pd.DataFrame({"code": t["symbol"], "name": t["name"], "industry": ind.reindex(t.index).fillna("")}))
+
+
 def _nasdaq_listed() -> pd.DataFrame:
-    """Every US-listed common stock from Nasdaq Trader's symbol directory (fallback if Wikipedia fails)."""
+    """The same universe from Nasdaq Trader's symbol directory (no industries)."""
     rows = []
     for url, sym_col in (("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", "Symbol"),
                          ("https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt", "ACT Symbol")):
-        try:
-            t = pd.read_csv(io.StringIO(requests.get(url, headers=UA, timeout=30).text), sep="|")
-            t = t[(t.get("ETF", "N") == "N") & (t.get("Test Issue", "N") == "N")]
-            name = t["Security Name"].astype(str)
-            t = t[~name.str.contains(r"Warrant|Right|Unit|Preferred|Depositary|Notes|Bond|Trust", case=False, regex=True)]
-            for sym, nm in zip(t[sym_col].astype(str), t["Security Name"].astype(str)):
-                if sym.isalpha() and len(sym) <= 5:
-                    rows.append({"code": sym, "name": nm.split(" - ")[0], "industry": ""})
-        except Exception as e:  # noqa: BLE001
-            log.warning("Nasdaq symbol list failed (%s): %s", url, e)
-    return pd.DataFrame(rows).drop_duplicates("code") if rows else pd.DataFrame(columns=["code", "name", "industry"])
+        r = requests.get(url, headers=UA, timeout=45)
+        r.raise_for_status()
+        t = pd.read_csv(io.StringIO(r.text), sep="|", keep_default_na=False)
+        t = t[(t["ETF"] == "N") & (t["Test Issue"] == "N")]
+        rows.append(pd.DataFrame({"code": t[sym_col], "name": t["Security Name"], "industry": ""}))
+    return _companies(pd.concat(rows))
 
 
-def us_universe() -> pd.DataFrame:
+def _sp1500() -> pd.DataFrame:
     frames = []
     for idx, url in WIKI.items():
         try:
@@ -104,32 +131,45 @@ def us_universe() -> pd.DataFrame:
             if r.status_code != 200:
                 r = requests.get(url, headers=UA, timeout=30)
             r.raise_for_status()
-            html = r.text
-            for t in pd.read_html(io.StringIO(html)):
+            for t in pd.read_html(io.StringIO(r.text)):
                 sym = _find_col(t, "symbol") or _find_col(t, "ticker")
                 if sym is None or len(t) < 100:
                     continue
                 name = _find_col(t, "security") or _find_col(t, "company")
                 ind = _find_col(t, "sub-industry") or _find_col(t, "industry") or _find_col(t, "sector")
-                frames.append(pd.DataFrame({
-                    "code": t[sym].astype(str).str.strip().str.upper(),
-                    "name": t[name] if name else "",
-                    "industry": t[ind] if ind else "",
-                    "index": idx,
-                }))
+                frames.append(pd.DataFrame({"code": t[sym].astype(str).str.strip().str.upper(),
+                                            "name": t[name] if name else "", "industry": t[ind] if ind else ""}))
                 break
         except Exception as e:  # noqa: BLE001
             log.warning("Wikipedia %s failed: %s", idx, e)
-    if not frames:
-        log.warning("Wikipedia S&P lists unavailable; using every US-listed stock from Nasdaq Trader instead")
-        out = _nasdaq_listed()
-        out["symbol"] = out["code"]
-        out["listed"] = pd.NaT
-        return out.reset_index(drop=True)
-    out = pd.concat(frames).drop_duplicates("code")
+    cols = ["code", "name", "industry"]
+    return pd.concat(frames).drop_duplicates("code") if frames else pd.DataFrame(columns=cols)
+
+
+def us_universe() -> pd.DataFrame:
+    """Every US-listed company. "core" marks the S&P 1500: market breadth is measured on those, because
+    that's the kind of list the market rule was tested on, and thousands of micro caps would skew it."""
+    core = _sp1500()
+    every, source = None, ""
+    for fn in (_nasdaq_screener, _nasdaq_listed):
+        try:
+            t = fn()
+            if len(t) > 3000:
+                every, source = t, fn.__name__.strip("_")
+                break
+            log.warning("%s returned only %d names", fn.__name__, len(t))
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s failed: %s", fn.__name__, e)
+    if every is None:
+        if core.empty:
+            raise RuntimeError("no US stock list available")
+        every, source = core, "S&P 1500 only"
+    out = pd.concat([core, every]).drop_duplicates("code")   # S&P names keep their cleaner industry labels
+    out["core"] = out["code"].isin(core["code"]) if len(core) > 1000 else True
     out["symbol"] = out["code"].str.replace(".", "-", regex=False)  # BRK.B -> BRK-B
     out["listed"] = pd.NaT
-    log.info("US universe: %d names", len(out))
+    out.attrs["source"] = source
+    log.info("US universe: %d names (%s), %d in the S&P 1500", len(out), source, len(core))
     return out.reset_index(drop=True)
 
 

@@ -2,10 +2,9 @@ name: Daily SEPA scan
 
 on:
   schedule:
-    # Times are UTC. 07:20 UTC = 5:20pm Brisbane, after the ASX close (Mon-Fri).
-    - cron: "20 7 * * 1-5"
-    # 21:30 UTC = 7:30am Brisbane (Tue-Sat), after the US close.
-    - cron: "30 21 * * 1-5"
+    # GitHub often starts scheduled jobs hours late. So this wakes up twice an hour, and the "check" job
+    # (a few seconds) only starts a scan when the ASX or US market has closed since the last one.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
     inputs:
       market:
@@ -19,14 +18,35 @@ permissions:
   pages: write
   id-token: write
 
+# One run at a time, so each check sees what the run before it published.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  scan:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
+    outputs:
+      market: ${{ steps.pick.outputs.market }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          ASKED: ${{ github.event.inputs.market }}
+        run: |
+          if [ -n "$ASKED" ]; then M="$ASKED"; else
+            curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.json?t=$(date +%s)" -o /tmp/data.json || true
+            M=$(python3 -m scanner.gate /tmp/data.json)
+          fi
+          echo "market=$M" >> "$GITHUB_OUTPUT"
+          echo "Scan needed: $M"
+
+  scan:
+    needs: check
+    if: needs.check.outputs.market != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,34 +54,28 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Get the last published results
+      - name: Get the last published results and the signal log
         run: |
           mkdir -p site
-          curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.json" -o site/data.json || echo "no previous results yet"
+          curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.json?t=$(date +%s)" -o site/data.json || echo "no previous results yet"
+          if git fetch --depth 1 origin data 2>/dev/null; then git show FETCH_HEAD:signals.json > /tmp/signals.json || rm -f /tmp/signals.json; fi
       - name: Run the scan
-        # 5:20pm run = ASX only, 7:30am run = US only, Run workflow button = your choice
         env:
           # Optional. The SEC wants a name and contact address on requests for filings. If the US filings
           # check shows "no data", set a repository variable called SEC_USER_AGENT
           # (Settings > Secrets and variables > Actions > Variables) to your name and contact address.
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: |
-          M="${{ github.event.inputs.market }}"
-          case "${{ github.event.schedule }}" in
-            "20 7 * * 1-5")  M=ASX ;;
-            "30 21 * * 1-5") M=US ;;
-          esac
-          if [ "$M" = "ASX" ] || [ "$M" = "US" ]; then
-            python -m scanner.run --out site --market "$M"
-          else
-            python -m scanner.run --out site
-          fi
-      - name: Save the shortlist for the morning review
+          M="${{ needs.check.outputs.market }}"
+          if [ "$M" = "both" ]; then python -m scanner.run --out site --signals /tmp/signals.json
+          else python -m scanner.run --out site --signals /tmp/signals.json --market "$M"; fi
+      - run: python -m scanner.shortlist site/data.json /tmp/shortlist.json site/sepa-watchlist.txt
+      - name: Save the shortlist and the signal log
+        if: github.ref == 'refs/heads/main'
         # Stored on a separate "data" branch so main stays clean. The morning review reads it
         # from there and writes reviews.json back to the same branch. Also publishes the
         # TradingView import file with the page, at <page address>/sepa-watchlist.txt.
         run: |
-          python -m scanner.shortlist site/data.json /tmp/shortlist.json site/sepa-watchlist.txt
           git config user.name "sepa-scanner"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if git fetch --depth 1 origin data 2>/dev/null; then
@@ -73,7 +87,8 @@ jobs:
             echo '{"updated": null, "reviews": {}}' > reviews.json
           fi
           cp /tmp/shortlist.json shortlist.json
-          git add shortlist.json reviews.json
+          cp /tmp/signals.json signals.json
+          git add shortlist.json reviews.json signals.json
           git commit -q -m "Shortlist for $(date -u +%F)" || echo "shortlist unchanged"
           git push -q origin data
       - uses: actions/configure-pages@v5
@@ -85,6 +100,7 @@ jobs:
   # GitHub sometimes can't find the page file straight after uploading it, so try up to 3 times.
   deploy:
     needs: scan
+    if: github.ref == 'refs/heads/main'   # runs on other branches are tests: nothing is published
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:

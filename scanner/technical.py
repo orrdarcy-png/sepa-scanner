@@ -338,6 +338,22 @@ def earnings_gap(o, c, v, min_pct=4.0, vol_mult=2.0, lookback=63) -> dict | None
     return None
 
 
+def takeover_pinned(h, l, c, jump_pct=8.0, max_daily=0.9, max_range=4.0, n=15) -> dict | None:
+    """Jumped, then went flat: the pattern of a stock held at a takeover offer price."""
+    if len(c) < 60:
+        return None
+    day = float(np.mean((h[-n:] - l[-n:]) / c[-n:])) * 100
+    band = float((np.max(h[-n:]) - np.min(l[-n:])) / np.max(h[-n:])) * 100
+    if day > max_daily or band > max_range:
+        return None
+    k = min(252, len(c) - 1)
+    chg = (c[-k:] / c[-k - 1:-1] - 1) * 100
+    i = int(np.argmax(chg))
+    if chg[i] < jump_pct or k - 1 - i < n - 1:
+        return None
+    return {"jump": round(float(chg[i]), 1), "days_ago": int(k - 1 - i), "band": round(band, 1)}
+
+
 def up_down_volume(c, v, n=50) -> float | None:
     d = np.diff(c[-(n + 1):])
     vv = v[-n:]

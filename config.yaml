@@ -22,7 +22,7 @@ markets:
     fx: "USD"                 # show A$ equivalents and size trades from an A$ account
     min_price: 5.0
     min_turnover: 10000000
-    universe: auto            # auto = S&P 500 + 400 + 600 (large, mid and small caps) from Wikipedia
+    universe: auto            # auto = every company on NYSE, Nasdaq and NYSE American (S&P 1500 is marked as the core)
 
 trend_template:
   min_above_52w_low_pct: 25   # book 2 uses 25%, book 1 used 30%
@@ -40,6 +40,13 @@ vcp:
   max_chase_pct: 5            # more than 5% above the pivot = extended, don't chase
   breakout_volume_mult: 1.4   # breakout volume vs 50-day average
 
+# A stock that jumped and then stopped moving is usually sitting at a takeover price. On a chart that looks
+# like a perfect tight base, but there's nothing left to gain. These are taken off the buy list.
+takeover:
+  jump_pct: 8                 # a one-day jump of at least this much in the last year...
+  max_daily_range_pct: 0.9    # ...followed by 15 sessions with tiny daily ranges...
+  max_range_pct: 4            # ...that all fit inside this band
+
 fundamentals:
   enabled: true
   max_names_per_market: 2000  # fetch fundamentals for every stock on the watchlist
@@ -52,7 +59,7 @@ fundamentals:
 # ask Claude to "run SEPA on <code>" for the catalyst and the judgement calls before a real buy.
 numbers_check:
   enabled: true
-  max_names_per_market: 150
+  max_names_per_market: 300
   min_cash_conversion: 0.8        # operating cash flow under 80% of net profit = caution
   max_dilution_pct_per_year: 5    # share count growing faster than this = caution, 3x this = fail
   insider_days: 180               # look back this far for insider sales and purchases

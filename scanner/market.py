@@ -28,7 +28,8 @@ def index_state(ic: np.ndarray) -> dict:
     }
 
 
-def breadth(close: pd.DataFrame) -> dict:
+def breadth(close: pd.DataFrame) -> tuple[dict, pd.Series]:
+    """Breadth summary, and the full history of the % of stocks above their 50-day."""
     c = close.ffill()
     m50 = c.rolling(50, min_periods=50).mean()
     m200 = c.rolling(200, min_periods=200).mean()
@@ -48,7 +49,7 @@ def breadth(close: pd.DataFrame) -> dict:
         "hist_pct50": [None if np.isnan(x) else round(float(x), 1) for x in pct50.iloc[-k:]],
         "hist_nh": [int(x) for x in nh.iloc[-k:]], "hist_nl": [int(x) for x in nl.iloc[-k:]],
         "dates": [d.strftime("%d %b") for d in c.index[-k:]],
-    }
+    }, pct50
 
 
 def regime(ix: dict, br: dict, n_tt: int, n_breakouts: int, n_total: int) -> dict:

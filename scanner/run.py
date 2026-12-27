@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from . import allstocks, gate, track
 from . import market as mk
 from . import technical as tech
 from .build_site import build
@@ -26,7 +27,7 @@ from .universe import load_universe
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("scanner")
 
-STATUS_ORDER = {"Breaking out": 0, "Buy-ready": 1, "Setting up": 2, "Trend only": 3, "Extended": 4}
+STATUS_ORDER = {"Breaking out": 0, "Buy-ready": 1, "Setting up": 2, "Trend only": 3, "Extended": 4, "Takeover price": 5}
 
 
 def clean(o):
@@ -64,26 +65,23 @@ def tech_score(r: dict) -> float:
     return s
 
 
-def price_map(close: pd.DataFrame, vol: pd.DataFrame) -> dict:
-    """Latest close for every stock with recent data, so the trade journal can price any holding,
-    including ones that have dropped off the watchlist. code -> [close, 1-day %, 50-day avg, volume / 50-day avg volume]."""
-    out = {}
-    c = close.ffill()
-    last, prev = c.iloc[-1], c.iloc[-2]
-    m50 = close.iloc[-50:].mean()
-    v_last = vol.iloc[-1]
-    v50 = vol.iloc[-51:-1].mean()
-    fresh = close.iloc[-5:].notna().any()
-    for s in close.columns:
-        p = last.get(s)
-        if not fresh.get(s, False) or p is None or not np.isfinite(p) or p <= 0:
-            continue
-        def r(x, n):
-            return round(float(x), n) if x is not None and np.isfinite(x) else None
-        chg = (p / prev[s] - 1) * 100 if prev.get(s) and np.isfinite(prev[s]) and prev[s] > 0 else None
-        vr = v_last[s] / v50[s] if np.isfinite(v_last.get(s, np.nan)) and v50.get(s) and np.isfinite(v50[s]) and v50[s] > 0 else None
-        out[s.replace(".AX", "")] = [r(p, 4 if p < 2 else 3), r(chg, 2), r(m50.get(s), 4 if p < 2 else 3), r(vr, 2)]
-    return out
+def changes(prev: dict | None, stocks: list[dict], every: dict, as_of: str) -> dict | None:
+    """What moved on or off the watchlist since the previous session."""
+    if not prev or not prev.get("all"):
+        return None
+    if prev.get("as_of") == as_of:
+        return prev.get("changes")
+    was, now = {s["code"]: s["status"] for s in prev.get("stocks", [])}, {s["code"]: s["status"] for s in stocks}
+    row = {r[0]: r for r in every["rows"]}
+    up = lambda st: [c for c, x in now.items() if x == st and was.get(c) != st]  # noqa: E731
+    gone = []
+    for c, st in was.items():
+        if c not in now and c in row:
+            gone.append({"code": c, "was": st, "misses": allstocks.missing(row[c])[:3],
+                         "status": every["status"][row[c][5]]})
+    gone.sort(key=lambda g: STATUS_ORDER.get(g["was"], 9))
+    return {"since": prev.get("as_of"), "broke_out": up("Breaking out"), "ready": up("Buy-ready"),
+            "added": [c for c in now if c not in was], "dropped": gone[:60], "n_dropped": len(gone)}
 
 
 def numbers_check(name: str, mcfg: dict, cfg: dict, cands: list[dict], as_of: str, demo: bool) -> None:
@@ -123,7 +121,8 @@ def numbers_check(name: str, mcfg: dict, cfg: dict, cands: list[dict], as_of: st
             r["news"] = {k: n.get(k) for k in ("items", "url", "note")}
 
 
-def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool) -> dict:
+def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool, prev: dict | None = None,
+                siglog: list | None = None) -> dict:
     if demo:
         from .synthetic import demo_market
         uni, px = demo_market(name, mcfg["index"])
@@ -136,6 +135,9 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool) -> dict:
         px = download_prices(list(uni["symbol"]))
         if not px:
             raise RuntimeError("Yahoo returned no price data (probably rate limiting); the next run should work")
+        got = int(px["Close"].iloc[-5:].notna().any().sum())
+        if got < 0.5 * len(uni):
+            raise RuntimeError(f"Yahoo returned recent prices for only {got} of {len(uni)} stocks")
         idx_df.index = idx_df.index.normalize()
         for f in list(px):
             d = px[f]
@@ -167,7 +169,10 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool) -> dict:
     rs = tech.rs_rating(tech.rs_raw(close[liquid]))
     ecfg = {"gap_min_pct": 4, "gap_vol_mult": 2.0, "gap_lookback_days": 63, "breadth_on_pct": 55,
             **(cfg.get("tested_edge") or {})}
+    if "core" not in uni.columns:
+        uni["core"] = True
     meta = uni.drop_duplicates("symbol").set_index("symbol")
+    tcfg = cfg.get("takeover") or {}
     rows = []
     for s in liquid:
         df = pd.DataFrame({"o": opn[s], "h": high[s], "l": low[s], "c": close[s], "v": vol[s]}).dropna()
@@ -198,11 +203,19 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool) -> dict:
         o_, c_, v_ = (df[k].to_numpy(dtype=float) for k in "ocv")
         r["gap"] = tech.earnings_gap(o_, c_, v_, ecfg["gap_min_pct"], ecfg["gap_vol_mult"],
                                      mcfg.get("gap_lookback_days", ecfg["gap_lookback_days"]))
+        r["core"] = bool(m.get("core", True)) if hasattr(m, "get") else True
+        pin = tech.takeover_pinned(*(df[k].to_numpy(dtype=float) for k in "hlc"), tcfg.get("jump_pct", 8),
+                                   tcfg.get("max_daily_range_pct", 0.9), tcfg.get("max_range_pct", 4))
+        if pin:
+            r["pinned"], r["status"] = pin, "Takeover price"
+            r["warnings"].insert(0, f"Jumped {pin['jump']}% {pin['days_ago']} sessions ago and has barely moved since "
+                                    f"(all within {pin['band']}%). It looks held at a takeover price, so there's little left to gain")
         r["score_tech"] = tech_score(r)
         rows.append(r)
 
     ix = mk.index_state(index_c)
-    br = mk.breadth(close[liquid])
+    core = [s for s in liquid if bool(meta["core"].get(s, True))]
+    br, on50 = mk.breadth(close[core if len(core) >= 100 else liquid])
     cands = [r for r in rows if r["tt"]["pass"] or r.get("power_play")]
     cands.sort(key=lambda r: -r["score_tech"])
 
@@ -251,6 +264,7 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool) -> dict:
         "name": name, "index": idx_sym, "currency": mcfg["currency"], "as_of": cal[-1].strftime("%Y-%m-%d"),
         "index_state": ix, "breadth": br,
         "regime": mk.regime(ix, br, len(cands), n_bo, len(liquid)),
+        "breadth_group": "S&P 1500" if len(core) < len(liquid) else "liquid stocks",
         "groups": mk.groups(rows),
         "rs_leaders_in_weak_tape": [r["code"] for r in sorted(rows, key=lambda r: -r["rs"])
                                     if r["rs_line"]["new_high"] and ix["from_high"] < -5][:15],
@@ -263,7 +277,18 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool) -> dict:
         f"Tested rule: new buys {'ON' if on else 'OFF'}. Index {'above' if ix['above200'] else 'below'} its 200-day, "
         f"{br['pct_above_50']}% of stocks above their 50-day (needs {ecfg['breadth_on_pct']}%+). "
         + ("" if on else "In the backtest, sitting out beat trading half size."))
-    out["px"] = price_map(close[stocks], vol[stocks])
+    every = clean(allstocks.build(close[stocks], high[stocks], low[stocks], opn[stocks], vol[stocks], meta, rs, liquid,
+                                  {r["symbol"]: r for r in rows}, cfg["trend_template"]))
+    out["all"] = every
+    out["coverage"] = {"listed": len(uni), "priced": len(every["rows"]), "liquid": len(liquid),
+                       "source": uni.attrs.get("source", "")}
+    out["changes"] = changes(prev, out["stocks"], every, out["as_of"])
+    if siglog is not None:
+        track.add_signals(siglog, name, out["stocks"], out["as_of"])
+        ic = pd.Series(index_c, index=cal)
+        on_day = (ic > ic.rolling(200).mean()) & (on50.reindex(cal) >= ecfg["breadth_on_pct"])
+        out["record"] = track.evaluate(siglog, name, {"Open": opn, "High": high, "Low": low, "Close": close},
+                                       mcfg.get("suffix", ""), index_c, on_day)
     fxc = mcfg.get("fx")  # e.g. "USD": convert to A$ for an Australian investor
     if fxc:
         if demo:
@@ -281,33 +306,42 @@ def main(argv=None):
     ap.add_argument("--market", action="append")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "site"))
+    ap.add_argument("--signals", help="signal log to read and update (JSON)")
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = yaml.safe_load(Path(a.config).read_text())
     outdir = Path(a.out)
     outdir.mkdir(parents=True, exist_ok=True)
-    prev = {}
+    prev, attempts = {}, {}
     pj = outdir / "data.json"
     if pj.exists():
         try:
-            prev = json.loads(pj.read_text()).get("markets", {})
+            old = json.loads(pj.read_text())
+            prev, attempts = old.get("markets", {}), old.get("attempts", {})
         except Exception:  # noqa: BLE001
             prev = {}
     markets = {k: v for k, v in prev.items() if k in cfg["markets"] and cfg["markets"][k].get("enabled", True)}
     errors = {}
+    data = {"attempts": attempts}
+    siglog = []
+    if a.signals and Path(a.signals).exists():
+        siglog = json.loads(Path(a.signals).read_text())
     for name, mcfg in cfg["markets"].items():
         if not mcfg.get("enabled", True) or (a.market and name not in a.market):
             continue
+        gate.record(data, name, dt.datetime.now(dt.timezone.utc))
         try:
-            markets[name] = scan_market(name, mcfg, cfg, a.demo)
+            markets[name] = scan_market(name, mcfg, cfg, a.demo, prev.get(name), siglog)
         except Exception as e:  # noqa: BLE001
             log.exception("%s scan failed: %s", name, e)
             import traceback
             tb = traceback.extract_tb(e.__traceback__)
             where = f" (at {Path(tb[-1].filename).name}:{tb[-1].lineno})" if tb else ""
             errors[name] = f"{type(e).__name__}: {e}{where}"[:300]
-    data = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    if a.signals:
+        Path(a.signals).write_text("[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in siglog) + "\n]\n")
+    data = {**data, "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "demo": a.demo, "risk": cfg["risk"], "markets": markets, "errors": errors}
     pj.write_text(json.dumps(data, separators=(",", ":")))
     if os.environ.get("GITHUB_ACTIONS"):
@@ -315,6 +349,10 @@ def main(argv=None):
         for name, m in markets.items():
             print(f"::notice title={name} scan::{len(m.get('stocks', []))} stocks on the watchlist, "
                   f"{m.get('regime', {}).get('universe', '?')} liquid, data to {m.get('as_of')}")
+            cv, rc = m.get("coverage") or {}, [x for x in m.get("record") or [] if "ret" in x]
+            print(f"::notice title={name} coverage::{cv.get('priced')} of {cv.get('listed')} listed stocks priced "
+                  f"({cv.get('source') or 'directory'}); status counts {(m.get('all') or {}).get('counts')}; "
+                  f"track record {len(rc)} trades")
             st = m.get("stocks", [])
             ff = [x.get("ff") or {} for x in st]
             print(f"::notice title={name} fundamentals::{sum(1 for x in ff if x.get('data'))} of {len(st)} "
@@ -331,8 +369,8 @@ def main(argv=None):
                   f"{'ON' if m.get('regime', {}).get('risk_on') else 'OFF'}")
         for name, e in errors.items():
             print(f"::error title={name} scan failed::{e}")
-    build(data, outdir / "index.html")
-    log.info("wrote %s", outdir / "index.html")
+    build(data, outdir)
+    log.info("wrote %s", outdir)
 
 
 if __name__ == "__main__":
