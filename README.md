@@ -1,5 +1,20 @@
 # SEPA Scanner
 
+> **Trading hub (28 Dec 2026).** The page is now a hub with five views: Today, Screener, Positions, Record and Guide.
+> The previous page is still published at `classic.html`. Sections below that describe the old page layout apply to that one.
+>
+> - **Coverage:** every company on NYSE, Nasdaq and NYSE American plus every ASX company gets a price, a trend check and a
+>   reason (`scanner/allstocks.py`). Liquid ones get the full chart analysis. US breadth is still measured on the S&P 1500.
+> - **Five tests:** Market, Trend, Chart, Edge, Numbers. "To act on" means all five pass.
+> - **Timing:** the workflow wakes twice an hour and `scanner/gate.py` starts a scan only when a market has closed since the
+>   last one. It tries a session up to three times, so public holidays don't loop.
+> - **Record:** `scanner/track.py` trades every signal by one fixed rule. The log is `signals.json` on the `data` branch.
+> - **Takeover price:** stocks that jumped and then went flat are taken off the buy list (`takeover` in `config.yaml`).
+> - **Page files:** `scanner/hub/` (`hub.js`, `journal.js`, `hub.css`, `index.html`). `scanner/build_site.py` splits the data so
+>   a phone loads about 100 KB first instead of 4 MB.
+> - **Testing:** `python -m scanner.run --demo --out /tmp/demo`, then serve that folder. Running the workflow on any branch
+>   other than `main` scans but publishes nothing.
+
 A daily stock scanner built from Mark Minervini's two books, *Trade Like a Stock Market Wizard* (2013) and *Think & Trade Like a Champion* (2017). It scans every liquid ASX stock and the US S&P 1500, finds the ones in a confirmed Stage 2 uptrend, measures their bases and volatility contraction patterns (VCPs), checks the fundamentals Yahoo has, and builds one web page you can open on your phone, tablet or computer.
 
 The page shows:

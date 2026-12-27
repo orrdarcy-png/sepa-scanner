@@ -1,1 +1,36 @@
-<!doctype html>__V__
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDF2F3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#08191F" media="(prefers-color-scheme:dark)">
+<title>Trading hub</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="hub.css?v=__V__">
+</head>
+<body>
+<header class="top">
+  <h1>Trading hub</h1>
+  <nav id="nav" aria-label="Main">
+    <button type="button" data-v="today">Today</button>
+    <button type="button" data-v="screener">Screener</button>
+    <button type="button" data-v="positions">Positions</button>
+    <button type="button" data-v="record">Record</button>
+    <button type="button" data-v="guide">Guide</button>
+  </nav>
+  <div id="fresh" class="fresh"></div>
+</header>
+<div id="errs" class="errs" hidden></div>
+<main id="today"><p class="wait">Loading the latest scan…</p></main>
+<main id="screener" hidden></main>
+<main id="journal" hidden></main>
+<main id="record" hidden></main>
+<main id="guide" hidden></main>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-code"><div class="sheet-body" id="sheetbody"></div></div>
+<script src="hub.js?v=__V__"></script>
+<script src="journal.js?v=__V__"></script>
+<script>boot()</script>
+</body>
+</html>

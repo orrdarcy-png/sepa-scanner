@@ -33,6 +33,9 @@ def _dump(o) -> str:
 
 def light(s: dict) -> dict:
     r = {k: s[k] for k in LIGHT if s.get(k) is not None}
+    r["trend"] = bool((s.get("tt") or {}).get("pass"))
+    if (s.get("tt") or {}).get("pct_below_high") is not None:
+        r["hi"] = -s["tt"]["pct_below_high"]
     r["foot"] = (s.get("base") or {}).get("footprint")
     r["spark"] = [x for x in (s.get("chart") or {}).get("c", [])[-60:] if x is not None][::2]
     if s.get("checks"):

@@ -42,6 +42,18 @@ def _find_col(df: pd.DataFrame, *needles: str) -> str | None:
     return None
 
 
+def _asx_name(name) -> str:
+    """The ASX directory shouts: EMERALD RESOURCES NL -> Emerald Resources NL."""
+    small = {"OF", "THE", "AND", "FOR", "IN"}
+    keep = lambda w: len(w) <= 3 or w[0].isdigit() or "." in w  # noqa: E731
+    words = re.sub(r"\s+(LIMITED|LTD)\.?$", "", str(name).strip(), flags=re.I).split()
+    if not words or not str(name).isupper():
+        return str(name)
+    ordinary = {"NEW", "OIL", "GAS", "BAY", "ONE", "TWO", "RED", "BIG", "AIR", "SEA", "SKY", "TIN", "PTY"}
+    return " ".join(w.lower() if w in small and i else w.capitalize() if w in ordinary | small or not keep(w) else w
+                    for i, w in enumerate(words))
+
+
 def asx_universe() -> pd.DataFrame:
     """Columns: symbol (yfinance form, e.g. BHP.AX), code, name, industry, listed (date or NaT)."""
     for url in ASX_DIRECTORY_URLS:
@@ -64,6 +76,7 @@ def asx_universe() -> pd.DataFrame:
             lc = _find_col(df, "listing")
             out["listed"] = pd.to_datetime(df[lc], errors="coerce", dayfirst=True) if lc else pd.NaT
             out = out[out["code"].str.fullmatch(r"[A-Z0-9]{3,6}")]
+            out["name"] = out["name"].map(_asx_name)
             out["symbol"] = out["code"] + ".AX"
             if len(out) > 500:
                 log.info("ASX directory: %d companies from %s", len(out), url.split("?")[0])
@@ -164,6 +177,7 @@ def us_universe() -> pd.DataFrame:
         if core.empty:
             raise RuntimeError("no US stock list available")
         every, source = core, "S&P 1500 only"
+    core["name"] = core["name"].astype(str).str.replace(r"\[.*?\]", "", regex=True).str.strip()
     out = pd.concat([core, every]).drop_duplicates("code")   # S&P names keep their cleaner industry labels
     out["core"] = out["code"].isin(core["code"]) if len(core) > 1000 else True
     out["symbol"] = out["code"].str.replace(".", "-", regex=False)  # BRK.B -> BRK-B
