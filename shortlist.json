@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T09:55:49Z",
+ "generated": "2026-12-28T20:50:14Z",
  "stocks": [
   {
    "code": "GDYN",
@@ -1735,8 +1735,8 @@
      },
      {
       "check": "Event risk",
-      "result": "PASS",
-      "finding": "Last reported 2025-05-28; next date not set yet"
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
      },
      {
       "check": "Announcements",
@@ -1782,7 +1782,7 @@
    "currency": "A$",
    "as_of": "2026-12-24",
    "footprint": "15W 26/9 4T",
-   "next_earnings": "2025-05-28",
+   "next_earnings": null,
    "priority": 18
   },
   {
