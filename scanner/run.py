@@ -13,12 +13,13 @@ import logging
 import math
 import os
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 import yaml
 
-from . import allstocks, gate, track
+from . import allstocks, gate, lastgood, track
 from . import market as mk
 from . import technical as tech
 from .build_site import build
@@ -121,8 +122,18 @@ def numbers_check(name: str, mcfg: dict, cfg: dict, cands: list[dict], as_of: st
             r["news"] = {k: n.get(k) for k in ("items", "url", "note")}
 
 
+def yahoo_gap(cands: list[dict]) -> dict | None:
+    """Count the stocks without fresh profit growth, for the page's warning. None unless it's far more than
+    the few Yahoo never covers."""
+    reused = [r["ff"]["reused"] for r in cands if r["ff"].get("reused")]
+    missing = sum(1 for r in cands if r["ff"].get("eps_state") == "missing")
+    if len(reused) + missing < max(3, 0.25 * len(cands)):
+        return None
+    return {"stocks": len(cands), "reused": len(reused), "missing": missing, "oldest": min(reused, default=None)}
+
+
 def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool, prev: dict | None = None,
-                siglog: list | None = None) -> dict:
+                siglog: list | None = None, saved: dict | None = None, today: str | None = None) -> dict:
     if demo:
         from .synthetic import demo_market
         uni, px = demo_market(name, mcfg["index"])
@@ -229,11 +240,17 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool, prev: dict | None 
         else:
             from .fundamentals import fetch_many
             fund = fetch_many([r["symbol"] for r in cands[:fcfg["max_names_per_market"]]])
+            if saved is not None and today:
+                lastgood.fill(saved, fund, today, fcfg.get("reuse_days", 45))
         for r in cands:
             f = fund.get(r["symbol"])
             if f:
                 pts, notes = fundamental_score(f, fcfg)
                 r["fund"], r["fund_pts"], r["fund_notes"] = f, pts, notes
+                since = min((d for d in lastgood.growth_from(f) if d), default=None)
+                if since:
+                    r["warnings"].append("Yahoo left out profit or sales growth this scan, so this uses the last good figures, "
+                                         f"from {pd.Timestamp(since).strftime('%-d %b %Y')}")
                 r["name"] = r["name"] or f.get("name") or ""
                 r["industry"] = r["industry"] or f.get("industry") or f.get("sector") or ""
                 ne = f.get("next_earnings")
@@ -245,7 +262,7 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool, prev: dict | None 
     numbers_check(name, mcfg, cfg, cands, cal[-1].strftime("%Y-%m-%d"), demo)
     for r in cands:
         r["ff"] = fundamental_flags(r.get("fund"), fcfg) if fcfg.get("enabled", True) else \
-            {"data": False, "eps": False, "pass": False, "accel": False, "code33": False}
+            {"data": False, "eps": False, "pass": False, "accel": False, "code33": False, "eps_state": "missing"}
         # tested edge: strong earnings gap + EPS growth, the two stock-level filters from the backtest
         r["ff"]["gap"] = bool(r.get("gap"))
         r["ff"]["edge"] = bool(r.get("gap") and r["ff"].get("eps"))
@@ -270,6 +287,7 @@ def scan_market(name: str, mcfg: dict, cfg: dict, demo: bool, prev: dict | None 
                                     if r["rs_line"]["new_high"] and ix["from_high"] < -5][:15],
         "stocks": [{k: v for k, v in r.items() if k not in ("score_tech", "listed")} for r in cands],
     }
+    out["yahoo_gap"] = yahoo_gap(cands) if fcfg.get("enabled", True) else None
     # the backtest only bought in a "risk-on" market; half size in neutral markets did worse than sitting out
     on = bool(ix["above200"] and br["pct_above_50"] >= ecfg["breadth_on_pct"])
     out["regime"]["risk_on"] = on
@@ -307,6 +325,7 @@ def main(argv=None):
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "site"))
     ap.add_argument("--signals", help="signal log to read and update (JSON)")
+    ap.add_argument("--fundamentals", help="last good Yahoo figures to read and update (JSON)")
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -327,12 +346,16 @@ def main(argv=None):
     siglog = []
     if a.signals and Path(a.signals).exists():
         siglog = json.loads(Path(a.signals).read_text())
+    saved = {}
+    if a.fundamentals and Path(a.fundamentals).exists():
+        saved = json.loads(Path(a.fundamentals).read_text())
+    today = dt.datetime.now(ZoneInfo("Australia/Brisbane")).date().isoformat()
     for name, mcfg in cfg["markets"].items():
         if not mcfg.get("enabled", True) or (a.market and name not in a.market):
             continue
         gate.record(data, name, dt.datetime.now(dt.timezone.utc))
         try:
-            markets[name] = scan_market(name, mcfg, cfg, a.demo, prev.get(name), siglog)
+            markets[name] = scan_market(name, mcfg, cfg, a.demo, prev.get(name), siglog, saved, today)
         except Exception as e:  # noqa: BLE001
             log.exception("%s scan failed: %s", name, e)
             import traceback
@@ -341,6 +364,10 @@ def main(argv=None):
             errors[name] = f"{type(e).__name__}: {e}{where}"[:300]
     if a.signals:
         Path(a.signals).write_text("[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in siglog) + "\n]\n")
+    if a.fundamentals and not a.demo:
+        saved = clean(lastgood.prune(saved, today, cfg["fundamentals"].get("reuse_days", 45)))
+        Path(a.fundamentals).write_text("{\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}"
+                                                          for k, v in sorted(saved.items())) + "\n}\n")
     data = {**data, "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "demo": a.demo, "risk": cfg["risk"], "markets": markets, "errors": errors}
     pj.write_text(json.dumps(data, separators=(",", ":")))
@@ -358,6 +385,9 @@ def main(argv=None):
             print(f"::notice title={name} fundamentals::{sum(1 for x in ff if x.get('data'))} of {len(st)} "
                   f"have Yahoo fundamentals, {sum(1 for x in ff if x.get('pass'))} pass EPS/sales growth, "
                   f"{sum(1 for x in ff if x.get('accel'))} accelerating, {sum(1 for x in ff if x.get('code33'))} Code 33")
+            es = [x.get("eps_state") for x in ff]
+            print(f"::notice title={name} profit growth::{es.count('ok')} at 25%+, {es.count('under')} under 25%, "
+                  f"{es.count('missing')} numbers missing; {sum(1 for x in ff if x.get('reused'))} use last good figures")
             ck = [x.get("checks") for x in st if x.get("checks")]
             vc = {v: sum(1 for c in ck if c["verdict"] == v) for v in ("Pass", "Mixed", "Fail", "No data")}
             src = "ASX announcements" if name == "ASX" else "SEC filings"

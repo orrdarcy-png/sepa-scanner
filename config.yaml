@@ -50,6 +50,7 @@ takeover:
 fundamentals:
   enabled: true
   max_names_per_market: 2000  # fetch fundamentals for every stock on the watchlist
+  reuse_days: 45              # when Yahoo sends blanks, keep using its last good figures for up to this many days
   min_eps_growth_pct: 25
   min_sales_growth_pct: 20
 

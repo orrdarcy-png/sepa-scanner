@@ -54,11 +54,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Get the last published results and the signal log
+      - name: Get the last published results, the signal log and the last good Yahoo figures
         run: |
           mkdir -p site
           curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.json?t=$(date +%s)" -o site/data.json || echo "no previous results yet"
-          if git fetch --depth 1 origin data 2>/dev/null; then git show FETCH_HEAD:signals.json > /tmp/signals.json || rm -f /tmp/signals.json; fi
+          if git fetch --depth 1 origin data 2>/dev/null; then
+            for f in signals fundamentals; do git show FETCH_HEAD:$f.json > /tmp/$f.json || rm -f /tmp/$f.json; done
+          fi
       - name: Run the scan
         env:
           # Optional. The SEC wants a name and contact address on requests for filings. If the US filings
@@ -67,10 +69,10 @@ jobs:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: |
           M="${{ needs.check.outputs.market }}"
-          if [ "$M" = "both" ]; then python -m scanner.run --out site --signals /tmp/signals.json
-          else python -m scanner.run --out site --signals /tmp/signals.json --market "$M"; fi
+          if [ "$M" = "both" ]; then python -m scanner.run --out site --signals /tmp/signals.json --fundamentals /tmp/fundamentals.json
+          else python -m scanner.run --out site --signals /tmp/signals.json --fundamentals /tmp/fundamentals.json --market "$M"; fi
       - run: python -m scanner.shortlist site/data.json /tmp/shortlist.json site/sepa-watchlist.txt
-      - name: Save the shortlist and the signal log
+      - name: Save the shortlist, the signal log and the last good Yahoo figures
         if: github.ref == 'refs/heads/main'
         # Stored on a separate "data" branch so main stays clean. The morning review reads it
         # from there and writes reviews.json back to the same branch. Also publishes the
@@ -88,7 +90,8 @@ jobs:
           fi
           cp /tmp/shortlist.json shortlist.json
           cp /tmp/signals.json signals.json
-          git add shortlist.json reviews.json signals.json
+          cp /tmp/fundamentals.json fundamentals.json
+          git add shortlist.json reviews.json signals.json fundamentals.json
           git commit -q -m "Shortlist for $(date -u +%F)" || echo "shortlist unchanged"
           git push -q origin data
       - uses: actions/configure-pages@v5

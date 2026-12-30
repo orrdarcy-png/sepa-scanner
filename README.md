@@ -81,6 +81,10 @@ and in a Numbers check panel in each stock's sheet.
   "run SEPA on <code>".
 - Data is from Yahoo Finance (thin for some ASX companies), the ASX announcements feed (latest 5 per
   company) and SEC EDGAR. Yahoo can't tell planned insider sales from discretionary ones.
+- When Yahoo sends blanks, a stock keeps its last good figures for up to 45 days (`fundamentals.reuse_days`),
+  or until its next results date passes. The page says so on the stock and at the top of Today. The figures are
+  in `fundamentals.json` on the `data` branch. Code: `scanner/lastgood.py`.
+- The Edge test says either "numbers missing" (Yahoo sent no profit growth) or "under 25%" (it did, and it's too low).
 - Settings are in `config.yaml` under `numbers_check`. Code: `scanner/checks.py`, `scanner/news.py`.
 4. **Set price alerts at the pivot** in TradingView or CommSec. The page footer links to `sepa-watchlist.txt`, a TradingView import file of the Breaking out and Buy-ready stocks, rebuilt after each scan (watchlist menu → **Import list…**). Buy as the stock trades through the pivot on volume at least 40% above average; don't chase more than about 5% above it.
 5. **Before buying, write down your stop** (no more than 10% below entry; aim for 5-6% average losses) and size the position with the calculator so the stop costs no more than 1.25-2.5% of the account.
