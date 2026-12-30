@@ -69,13 +69,27 @@ function gate(M, s){   /* a recent Claude review overrides the automatic numbers
   if(!c) return {ok: false, t: s.buy ? "Not checked yet" : "Only checked at a buy point"};
   return {ok: c.verdict === "Pass", t: c.verdict === "No data" ? "Yahoo has no figures for it" : c.why};
 }
+/* Exactly one of: "ok", "under" (profit growth is under 25%) or "missing" (Yahoo sent no figure). */
+function epsState(s){ const f = s.ff || {}; return f.eps_state || (f.eps ? "ok" : f.data ? "under" : "missing"); }   /* scans before 30 Dec 2026 have no eps_state */
+function edgeText(s){
+  const f = s.ff || {}, st = epsState(s), g = f.eps_g != null ? pct(f.eps_g) : "";
+  const profit = st === "missing" ? "numbers missing: Yahoo sent no profit growth figure" : st === "ok" ? (g ? `profit up ${pct(f.eps_g, false)}` : "profit growth passes")
+    : f.eps_loss ? "profit growth is under 25%: it's making a loss" : `profit growth is under 25%${g ? `: it's ${g}` : ""}`;
+  return `${s.gap ? `Jumped ${s.gap.pct}% on earnings-size volume` : "No earnings gap"}${s.gap && st !== "ok" ? ", but " : ", "}${profit}${f.eps_from ? ` (last good figures, ${fmtDate(f.eps_from)})` : ""}`;
+}
+/* One test short because Yahoo's numbers are missing, not because the company failed. */
+const edgeUnknown = s => !!s.gap && epsState(s) === "missing";
+function yahooNote(M){
+  const y = M.yahoo_gap; if(!y) return "";
+  return `<p class="note"><b>${M.name}: Yahoo left out profit or sales growth for ${y.reused+y.missing} of ${plural(y.stocks,"stock")} on the watchlist.</b> ${[y.reused?`${y.reused} ${y.reused===1?"is":"are"} using the last good figures, from ${fmtDate(y.oldest)} or later.`:"", y.missing?`${y.missing} ${y.missing===1?"has":"have"} none to fall back on, so ${y.missing===1?"it says":"they say"} "numbers missing" and can't reach "to act on".`:""].filter(Boolean).join(" ")}</p>`;
+}
 function five(M, s){
   const R = M.regime, f = s.ff || {}, g = gate(M, s), b = M.breadth.pct_above_50;
   return [
     {ok: !!R.risk_on, t: `${b}% of ${group(M)} are above their 50-day average (needs ${MARK}%)${M.index_state.above200?"":", and the index is below its 200-day"}`},
     {ok: !!s.trend, t: s.trend ? `Passes every trend rule. RS ${s.rs}` : "Strong run-up, but doesn't meet every trend rule"},
     {ok: !!s.buy, t: s.buy ? `${s.status}, ${s.dist_pivot>=0?pct(s.dist_pivot,false)+" above":pct(-s.dist_pivot,false)+" under"} the trigger` : ({"Takeover price":"Looks held at a takeover price","Extended":"Too far past its buy point","Setting up":"Still building a base"}[s.status] || "No base to buy from yet")},
-    {ok: !!f.edge, t: f.edge ? `Jumped ${s.gap?.pct}% on earnings-size volume, profit up 25% or more` : !s.gap && !f.eps ? "No earnings gap, and profit growth is under 25% or unknown" : s.gap ? "Has the gap, but profit growth is under 25% or unknown" : "Profit is growing, but no earnings gap"},
+    {ok: !!f.edge, t: edgeText(s)},
     {ok: g.ok, t: g.t}];
 }
 const score5 = t => t.filter(x => x.ok).length;
@@ -98,7 +112,7 @@ function ticket(M, s){
   const k = plan(M, s), c = M.currency, b = s.buy, n = [];
   if(heldOf(M.name, s.code).length) n.push("You already hold this.");
   if(s.breakout && !s.breakout.strong_volume) n.push("Breakout volume was light.");
-  (s.warnings||[]).forEach(w => { if(w.startsWith("Reports earnings")) n.push(w.split(":")[0]+": wait, or go small."); else if(w.startsWith("Late-stage")) n.push("Late in its run: treat it as a trade."); });
+  (s.warnings||[]).forEach(w => { if(w.startsWith("Reports earnings")) n.push(w.split(":")[0]+": wait, or go small."); else if(w.startsWith("Yahoo left out")) n.push(w+"."); else if(w.startsWith("Late-stage")) n.push("Late in its run: treat it as a trade."); });
   if(s.core === false) n.push("Outside the S&P 1500, so outside the group the edge was tested on.");
   if(!k.sh) n.push("One share costs more than your risk limit allows."); else if(k.feePct > 1.5) n.push(`Fees take ${k.feePct.toFixed(1)}% of a position this small.`);
   const d = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
@@ -163,19 +177,19 @@ function row(m, code, extra){
 function renderToday(){
   const Ms = markets.map(m => DATA.markets[m]), all = Ms.flatMap(M => M.stocks.map(s => ({M, s, t: five(M, s)})));
   const go = all.filter(x => score5(x.t) === 5), on = Ms.filter(M => M.regime.risk_on).map(M => M.name), off = Ms.filter(M => !M.regime.risk_on).map(M => M.name);
-  const near = all.filter(x => score5(x.t) === 4 && x.s.buy && x.s.ff?.edge).slice(0, 10);
+  const near = all.filter(x => score5(x.t) === 4 && x.s.buy && (x.s.ff?.edge || edgeUnknown(x.s))).slice(0, 10);
   const held = liveTrades().filter(isOpen).map(t => ({t, m: tm(t)})).flatMap(({t, m}) => alertsFor(t, m).filter(a => a.lvl==="bad"||a.lvl==="good").slice(0,1).map(a => ({t, a})));
   const call = go.length ? `${plural(go.length,"stock")} to act on` : on.length ? "Nothing clears every test today" : "No new buys today";
   const sub = go.length ? `${go.length===1?"It passes":"They pass"} all five tests. Review ${go.length===1?"it":"each one"} before you order.` : on.length ? `Buying is allowed on the ${on.join(" and the ")}, but no stock passes all five tests.${off.length?` It's switched off for the ${off.join(" and ")}.`:""}` : "The market rule is off everywhere. In your backtest, waiting beat buying smaller.";
   const starred = STARS.list.map(x => x.split(":")).filter(([m, c]) => DATA.markets[m]);
   const codes = (m, a) => a.length ? `<div class="codes">${a.slice(0,14).map(c => `<button type="button" data-open="${m}:${esc(c)}">${esc(c)}</button>`).join("")}${a.length>14?`<span class="muted sm" style="align-self:center">and ${a.length-14} more</span>`:""}</div>` : `<p class="muted sm">None</p>`;
   $("#today").innerHTML = `
-    <section><h2 class="call">${call}</h2><p>${sub}</p></section>
+    <section><h2 class="call">${call}</h2><p>${sub}</p>${Ms.map(yahooNote).join("")}</section>
     ${held.length?`<section><h2 style="margin-bottom:10px">Your positions need a decision</h2><ul class="alerts">${held.map(({t,a}) => `<li><button class="${a.lvl}" type="button" data-pos="${t.market}"><b>${esc(t.code)}</b><span>${esc(a.txt)}</span></button></li>`).join("")}</ul></section>`:""}
     ${go.length?`<section class="tickets">${go.map(x => ticket(x.M, x.s)).join("")}</section>`:""}
     <section class="tides" aria-label="Market rule">${Ms.map(M => { const b = M.breadth, r = M.regime.risk_on; return `<div class="tide"><div class="t1"><h2>${M.name}</h2><span class="state ${r?"on":"off"}">Buying is ${r?"on":"off"}</span></div>${tide(M)}
       <p><b style="color:var(--ink)">${b.pct_above_50}%</b> of ${esc(group(M))} are above their 50-day average. The dashed line is the ${MARK}% needed. Index ${M.index_state.above200?"above":"below"} its 200-day, ${pct(M.index_state.from_high,false)} from its high.</p></div>`; }).join("")}</section>
-    ${near.length?`<section><div class="head"><h2>One test short</h2><span class="muted sm">These have the tested edge and sit at a buy point</span></div><div class="list">${near.map(x => { const i = x.t.findIndex(y => !y.ok); return row(x.M.name, x.s.code, i===0?"Waiting for the market rule":`${TESTS[i][0]}: ${x.t[i].t}`); }).join("")}</div></section>`:""}
+    ${near.length?`<section><div class="head"><h2>One test short</h2><span class="muted sm">At a buy point, with four of the five tests passed</span></div><div class="list">${near.map(x => { const i = x.t.findIndex(y => !y.ok); return row(x.M.name, x.s.code, i===0?"Waiting for the market rule":`${TESTS[i][0]}: ${x.t[i].t}`); }).join("")}</div></section>`:""}
     <section><div class="head"><h2>My stocks</h2><span class="muted sm">${starred.length?plural(starred.length,"stock"):""}</span></div>${starred.length?`<div class="list" id="mine">${starred.map(([m,c]) => row(m,c)).join("")||'<p class="empty">Loading prices…</p>'}</div>`:`<div class="list"><p class="empty">Tap the star on any stock to keep it here, whatever its status.</p></div>`}</section>
     ${!Ms.some(M => M.changes)?`<section><h2 style="margin-bottom:6px">What changed</h2><p class="muted">New breakouts and stocks that dropped off appear here after the next scan.</p></section>`:Ms.map(M => { const c = M.changes; return `<section><div class="head"><h2>What changed on the ${M.name}</h2><span class="muted sm">${c?`since ${day(c.since)}`:""}</span></div>${c?`<div class="moves"><div><h3>Broke out</h3>${codes(M.name,c.broke_out)}</div><div><h3>Reached a buy point</h3>${codes(M.name,c.ready)}</div><div><h3>Joined the watchlist</h3>${codes(M.name,c.added)}</div><div><h3>Dropped off</h3>${codes(M.name,c.dropped.map(d=>d.code))}</div></div>`:`<p class="muted">The first comparison appears after the next session's scan.</p>`}</section>`; }).join("")}
     <p class="sm muted">Prices are from Yahoo Finance at the last close and can be wrong. This applies your rules to data. It isn't financial advice, so check the chart and the latest announcement before you order.</p>`;
@@ -270,7 +284,7 @@ function renderGuide(){
       ${fold("Market","",`<p>Buy only when the index is above its 200-day average and at least ${MARK}% of stocks are above their 50-day. The US figure uses the S&amp;P 1500, because thousands of tiny companies would distort it.</p>`)}
       ${fold("Trend","",`<ul class="notes"><li>Price above the 150 and 200-day averages</li><li>150-day above the 200-day</li><li>200-day rising for at least a month</li><li>50-day above both</li><li>Price above the 50-day</li><li>At least 25% above the 52-week low</li><li>Within 25% of the 52-week high</li><li>Relative strength of 70 or more against every stock in that market that trades enough</li></ul>`)}
       ${fold("Chart","",`<p>A base with two to six pullbacks that get smaller, the last one under 10%. "Buy-ready" is within 5% under the trigger. "Breaking out" cleared it in the last three sessions and is no more than 5% past. The code "8W 22/2 3T" means an 8-week base, 22% at its deepest, 2% at its tightest, with three pullbacks.</p><p>Stocks that jumped and then stopped moving are marked "Takeover price". They look like perfect bases, but the price is held by an offer.</p>`)}
-      ${fold("Edge","",`<p>An opening jump of 4% or more on twice normal volume since the last report, plus profit per share up 25% on a year ago. In the US backtest these filters lifted total gains from 1.14 to 1.72 times losses, and the market rule took it to 1.98.</p>`)}
+      ${fold("Edge","",`<p>An opening jump of 4% or more on twice normal volume since the last report, plus profit per share up 25% on a year ago. If Yahoo has no profit figure, it says "numbers missing" instead of "under 25%". In the US backtest these filters lifted total gains from 1.14 to 1.72 times losses, and the market rule took it to 1.98.</p>`)}
       ${fold("Numbers","",`<p>Earnings, sales, margins, cash flow, dilution, debt, insider selling and recent announcements. A Claude review from the last two weeks overrides it. US company filings can't be read by the scan at the moment.</p>`)}</section>
     <section><h2 style="margin-bottom:10px">Research prompts</h2><div class="line" style="margin-bottom:10px"><input id="pcode" class="field" placeholder="Code, e.g. NWH" aria-label="Code" style="width:150px"><input id="pname" class="field" placeholder="Company name" aria-label="Company name" style="flex:1 1 160px"><select id="pmkt" class="field" aria-label="Market"><option>ASX</option><option>US</option></select></div><div id="plist"></div></section>
     <section class="acts"><button class="btn" type="button" id="gset">Settings</button><a class="btn" href="sepa-watchlist.txt" download>TradingView watchlist file</a><a class="btn" href="classic.html">Previous version of this page</a></section>`;

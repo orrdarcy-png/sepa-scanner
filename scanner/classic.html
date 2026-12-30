@@ -499,7 +499,7 @@ function filtered(M){
 function fbadge(s){
   const f=s.ff||{}; if(!f.data) return ` · <span class="fb fb-none">no fundamentals</span>`;
   const b=[]; if(f.edge) b.push(`<span class="fb fb-pass" title="Earnings gap + EPS growth: the two filters that made SEPA profitable in the backtest">Tested edge ✓</span>`);
-  b.push(f.pass?`<span class="fb fb-pass">EPS+sales ✓</span>`:`<span class="fb fb-fail">growth ✗</span>`);
+  b.push(f.pass?`<span class="fb fb-pass">EPS+sales ✓</span>`:f.eps_state==="missing"?`<span class="fb fb-none">EPS numbers missing</span>`:`<span class="fb fb-fail">growth ✗</span>`);
   if(f.code33) b.push(`<span class="fb fb-pass">Code 33</span>`); else if(f.accel) b.push(`<span class="fb fb-pass">accelerating</span>`);
   return " · "+b.join(" ");
 }
@@ -571,7 +571,7 @@ function ttRows(tt){
 function edgeRows(M, s){
   const g=s.gap, f=s.ff||{}, on=M.regime?.risk_on, li=(v,t)=>`<li><span class="${v?'ok':'no'}">${v?'✓':'✗'}</span><span>${t}</span></li>`;
   return li(!!g, g?`Earnings gap: opened +${g.pct}% on ${g.vol_mult}x volume ${g.days_ago} sessions ago${g.held?"":" <span class='muted'>(has since given the gap back)</span>"}`:"No gap up of 4%+ on 2x volume since the last report")
-    + li(!!f.eps, f.eps?"Latest EPS up 25%+ on a year earlier (or turned to profit)":f.data?"Latest EPS growth under 25%":"No EPS data from Yahoo: check with the prompts")
+    + li(!!f.eps, f.eps?"Latest EPS up 25%+ on a year earlier (or turned to profit)":(f.eps_state?f.eps_state==="under":f.data)?"Latest EPS growth under 25%":"EPS numbers missing from Yahoo: check with the prompts")
     + li(!!on, on?"Market is risk-on: new buys allowed":"Market is not risk-on: the tested rule is to sit out");
 }
 function fundBlock(s, cur){

@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import logging
 import math
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
+
+from . import lastgood
 
 log = logging.getLogger(__name__)
 
@@ -59,18 +62,17 @@ def _accelerating(yoy: list[dict], n=2) -> bool | None:
     return all(g[i] > g[i - 1] for i in range(1, len(g)))
 
 
-def fetch_one(symbol: str) -> dict:
+def fetch_info(symbol: str, t=None) -> dict:
+    """Yahoo's summary figures. Blank when Yahoo refuses the request: see retry_info."""
     import yfinance as yf
 
-    t = yf.Ticker(symbol)
-    out: dict = {"symbol": symbol}
     try:
-        info = t.get_info() or {}
+        info = (t or yf.Ticker(symbol)).get_info() or {}
     except Exception as e:  # noqa: BLE001
         log.debug("info %s: %s", symbol, e)
-        info = {}
+        info = {"_error": f"{type(e).__name__}: {e}"}
     g = info.get
-    out.update({
+    out = {
         "name": g("shortName") or g("longName"),
         "sector": g("sector"), "industry": g("industry"),
         "mcap": _num(g("marketCap")), "float": _num(g("floatShares")), "shares": _num(g("sharesOutstanding")),
@@ -83,9 +85,19 @@ def fetch_one(symbol: str) -> dict:
         "analysts": _num(g("numberOfAnalystOpinions")), "rec": g("recommendationKey"),
         "first_trade": _num(g("firstTradeDateEpochUtc") or (g("firstTradeDateMilliseconds") or 0) / 1000 or None),
         "summary": (g("longBusinessSummary") or "")[:400],
-    })
+    }
     ne = g("earningsTimestampStart") or g("earningsTimestamp")
     out["next_earnings"] = pd.to_datetime(ne, unit="s").strftime("%Y-%m-%d") if ne else None
+    if g("_error"):
+        out["info_error"] = g("_error")[:200]
+    return out
+
+
+def fetch_one(symbol: str) -> dict:
+    import yfinance as yf
+
+    t = yf.Ticker(symbol)
+    out: dict = {"symbol": symbol, **fetch_info(symbol, t)}
 
     # quarterly / half-yearly statements
     try:
@@ -149,7 +161,51 @@ def fetch_many(symbols: list[str], workers: int = 6) -> dict[str, dict]:
     with ThreadPoolExecutor(workers) as ex:
         for sym, r in zip(symbols, ex.map(_safe, symbols)):
             res[sym] = r
+    retry_info(res)
     return res
+
+
+def _new_yahoo_session() -> None:
+    """Drop yfinance's cookie and crumb (Yahoo's access token) so the next request asks for new ones."""
+    try:
+        from yfinance import cache
+        from yfinance.data import YfData
+        d = YfData()
+        with d._cookie_lock:
+            d._session.cookies.clear()
+            d._cookie = d._crumb = None
+            cache.get_cookie_cache().store("curlCffi", None)
+    except Exception as e:  # noqa: BLE001
+        log.debug("couldn't reset the Yahoo session: %s", e)
+
+
+def retry_info(res: dict[str, dict], waits=(2, 10, 30), give_up_after: int = 4) -> None:
+    """Ask again, one at a time and with a new session, for the summary figures that came back blank.
+    Yahoo sometimes rejects a whole batch ("Invalid Crumb"). A round stops after a few refusals in a row."""
+    todo = [s for s, f in res.items() if not lastgood.has(f, "info")]
+    n = len(todo)
+    for wait in waits:
+        if not todo:
+            break
+        time.sleep(wait)
+        _new_yahoo_session()
+        missed = 0
+        for sym in list(todo):
+            f = fetch_info(sym)
+            if lastgood.has(f, "info"):
+                res[sym].pop("info_error", None)
+                res[sym].update(f)
+                todo.remove(sym)
+                missed = 0
+            else:
+                missed += 1
+                if missed >= give_up_after:
+                    break
+    errors = [f.pop("info_error") for f in res.values() if f.get("info_error")]   # for the log, not the page
+    if n:
+        why = errors[-1] if errors else "no reason given"
+        log.warning("Yahoo summary figures were blank for %d of %d stocks; %d still blank after retrying%s",
+                    n, len(res), len(todo), f" ({why})" if todo else "")
 
 
 def _safe(sym):
@@ -212,23 +268,46 @@ def fundamental_score(f: dict, cfg: dict) -> tuple[int, list[str]]:
     return min(20, pts), notes
 
 
+def eps_state(f: dict | None, cfg: dict) -> dict:
+    """Which one applies: profit growth "ok", "under" the minimum, or "missing" (Yahoo gave no figure).
+    eps_g is the growth in %, left out when it means nothing (from or into a loss)."""
+    f = f or {}
+    eps = f.get("eps_yoy") or []
+    if eps:
+        x = eps[-1]
+        ok = x["value"] > 0 if x["from_loss"] else x["yoy"] >= cfg["min_eps_growth_pct"]
+        out = {"eps_state": "ok" if ok else "under"}
+        if x["value"] <= 0:
+            out["eps_loss"] = True
+        elif not x["from_loss"]:
+            out["eps_g"] = x["yoy"]
+        return out
+    if f.get("eps_q_growth") is None:
+        return {"eps_state": "missing"}
+    g = f["eps_q_growth"] * 100
+    return {"eps_state": "ok" if g >= cfg["min_eps_growth_pct"] else "under", "eps_g": round(g, 1)}
+
+
 def fundamental_flags(f: dict | None, cfg: dict) -> dict:
     """Simple pass/fail flags for the watchlist filter: has data, passes growth tests, accelerating."""
     if not f or (not f.get("eps_yoy") and not f.get("rev_yoy")
                  and f.get("eps_q_growth") is None and f.get("rev_growth") is None):
-        return {"data": False, "eps": False, "pass": False, "accel": False, "code33": False}
-    eps, rev = f.get("eps_yoy") or [], f.get("rev_yoy") or []
-    if eps:
-        eps_ok = (eps[-1]["yoy"] >= cfg["min_eps_growth_pct"] and not eps[-1]["from_loss"]) or \
-                 (eps[-1]["from_loss"] and eps[-1]["value"] > 0)
-    else:
-        eps_ok = f.get("eps_q_growth") is not None and f["eps_q_growth"] * 100 >= cfg["min_eps_growth_pct"]
+        return {"data": False, "eps": False, "pass": False, "accel": False, "code33": False, "eps_state": "missing"}
+    rev = f.get("rev_yoy") or []
+    state = eps_state(f, cfg)
+    eps_ok = state["eps_state"] == "ok"
     if rev:
         rev_ok = rev[-1]["yoy"] >= cfg["min_sales_growth_pct"]
     else:
         rev_ok = f.get("rev_growth") is not None and f["rev_growth"] * 100 >= cfg["min_sales_growth_pct"]
-    return {"data": True, "eps": bool(eps_ok), "pass": bool(eps_ok and rev_ok),
-            "accel": bool(f.get("eps_accel") or f.get("rev_accel")), "code33": bool(f.get("code33"))}
+    out = {"data": True, "eps": eps_ok, "pass": bool(eps_ok and rev_ok),
+           "accel": bool(f.get("eps_accel") or f.get("rev_accel")), "code33": bool(f.get("code33")), **state}
+    eps_day, rev_day = lastgood.growth_from(f)
+    if eps_day or rev_day:
+        out["reused"] = min(d for d in (eps_day, rev_day) if d)
+    if eps_day:
+        out["eps_from"] = eps_day
+    return out
 
 
 # ---------- deeper numbers for the numbers check (Breaking out and Buy-ready stocks only) ----------
