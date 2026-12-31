@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T07:18:41Z",
+ "generated": "2026-12-31T02:08:14Z",
  "stocks": [
   {
    "code": "SILC",
@@ -11,7 +11,7 @@
    "price": 49.24,
    "pivot": 47.5,
    "dist_pivot": 3.7,
-   "rs": 96,
+   "rs": 97,
    "score": 81,
    "stage": "1",
    "base_no": 1,
@@ -40,7 +40,7 @@
    },
    "checks": {
     "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: earnings quality, balance sheet",
+    "why": "Earnings and sales pass and nothing fails",
     "rows": [
      {
       "check": "Earnings",
@@ -59,8 +59,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow -US$2M vs net profit -US$11M. Inventory +28% vs sales +7%"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -69,13 +69,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -5.4% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash US$48M, debt US$6M: net cash US$42M; burning US$2M a year, about 267 months of cash"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -89,12 +89,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 2
+    "cautions": 0
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "12W 65/16 8T",
    "next_earnings": null,
    "priority": 1
@@ -155,8 +155,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Jan 2026: operating cash flow US$1.61B vs net profit -US$163M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -165,13 +165,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +4.4% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$5.23B, debt US$820M: net cash US$4.41B"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -190,7 +190,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "11W 32/5 3T",
    "next_earnings": null,
    "priority": 2
@@ -251,8 +251,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$41M vs net profit US$10M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -261,13 +261,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +4.5% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$342M, debt US$17M: net cash US$325M"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -286,7 +286,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": null,
    "next_earnings": null,
    "priority": 3
@@ -347,8 +347,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "Cash flow lags profit. FY to Jan 2026: operating cash flow US$115M vs net profit US$173M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -357,13 +357,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -2.5% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$470M, debt US$413M: net cash US$57M"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -377,12 +377,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 4
+    "cautions": 3
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "8W 22/5 4T",
    "next_earnings": null,
    "priority": 4
@@ -397,8 +397,8 @@
    "price": 127.65,
    "pivot": 127.6054,
    "dist_pivot": 0.0,
-   "rs": 94,
-   "score": 63,
+   "rs": 95,
+   "score": 64,
    "stage": "2",
    "base_no": 4,
    "warnings": [
@@ -445,8 +445,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$28M vs net profit -US$308M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -455,13 +455,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -3.1% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash US$406M, debt US$5.68B: net debt US$5.27B; net debt is 188.4x a year's operating cash flow"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -475,12 +475,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 3
+    "cautions": 2
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "20W 26/9 4T",
    "next_earnings": null,
    "priority": 5
@@ -495,8 +495,8 @@
    "price": 28.71,
    "pivot": 28.61,
    "dist_pivot": 0.3,
-   "rs": 77,
-   "score": 55,
+   "rs": 79,
+   "score": 56,
    "stage": "2",
    "base_no": 1,
    "warnings": [],
@@ -517,7 +517,7 @@
    },
    "checks": {
     "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: balance sheet",
+    "why": "Earnings and sales pass and nothing fails",
     "rows": [
      {
       "check": "Earnings",
@@ -536,8 +536,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$87M vs net profit -US$56M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -546,13 +546,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -4.5% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash US$27M, debt US$816M: net debt US$789M; net debt is 9.1x a year's operating cash flow"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -566,12 +566,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 1
+    "cautions": 0
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "8W 24/5 4T",
    "next_earnings": null,
    "priority": 6
@@ -632,8 +632,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$274M vs net profit -US$78M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -642,13 +642,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +0.9% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash US$240M, debt US$4.02B: net debt US$3.78B; net debt is 13.8x a year's operating cash flow"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -662,12 +662,12 @@
      }
     ],
     "fails": 1,
-    "cautions": 3
+    "cautions": 2
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": null,
    "next_earnings": null,
    "priority": 7
@@ -856,8 +856,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "Cash flow lags profit. FY to Dec 2025: operating cash flow US$921M vs net profit US$1.19B. Receivables +21% vs sales +10%"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -866,13 +866,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -1.2% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$19.90B, debt US$12.37B: net cash US$7.53B"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -886,12 +886,12 @@
      }
     ],
     "fails": 1,
-    "cautions": 2
+    "cautions": 1
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "6W 19/5 3T",
    "next_earnings": null,
    "priority": 9
@@ -949,8 +949,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow US$567M vs net profit US$242M. Inventory +62% vs sales 0%"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -959,13 +959,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +4.3% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$255M, debt US$990M: net debt US$735M"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -979,12 +979,12 @@
      }
     ],
     "fails": 1,
-    "cautions": 1
+    "cautions": 0
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "11W 23/3 3T",
    "next_earnings": null,
    "priority": 10
@@ -999,8 +999,8 @@
    "price": 11.25,
    "pivot": 11.04,
    "dist_pivot": 1.9,
-   "rs": 92,
-   "score": 58,
+   "rs": 93,
+   "score": 59,
    "stage": "2",
    "base_no": 3,
    "warnings": [],
@@ -1040,8 +1040,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow US$109M vs net profit -US$44M. Receivables +15% vs sales -5%. Inventory +22% vs sales -5%"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -1050,13 +1050,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +0.5% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "CAUTION",
-      "finding": "Cash US$89M, debt US$695M: net debt US$606M; net debt is 5.6x a year's operating cash flow"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -1070,12 +1070,12 @@
      }
     ],
     "fails": 2,
-    "cautions": 3
+    "cautions": 1
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "8W 19/2 4T",
    "next_earnings": null,
    "priority": 11
@@ -1090,8 +1090,8 @@
    "price": 231.82,
    "pivot": 230.49,
    "dist_pivot": 0.6,
-   "rs": 82,
-   "score": 47,
+   "rs": 83,
+   "score": 48,
    "stage": "2",
    "base_no": 1,
    "warnings": [
@@ -1133,8 +1133,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to May 2026: operating cash flow US$2.28B vs net profit US$2.00B"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -1143,13 +1143,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -0.6% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$289M, debt US$2.71B: net debt US$2.42B"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -1168,7 +1168,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "7W 8/7 2T",
    "next_earnings": null,
    "priority": 12
@@ -1183,8 +1183,8 @@
    "price": 190.66,
    "pivot": 189.37,
    "dist_pivot": 0.7,
-   "rs": 76,
-   "score": 47,
+   "rs": 78,
+   "score": 48,
    "stage": "2",
    "base_no": 2,
    "warnings": [],
@@ -1229,8 +1229,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "Cash flow lags profit. FY to Dec 2025: operating cash flow US$2.31B vs net profit US$3.25B"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -1239,13 +1239,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -1.2% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$5.93B, debt US$12.60B: net debt US$6.67B"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -1259,12 +1259,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 3
+    "cautions": 2
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "7W 10/10 2T",
    "next_earnings": null,
    "priority": 13
@@ -1279,8 +1279,8 @@
    "price": 26.64,
    "pivot": 26.62,
    "dist_pivot": 0.1,
-   "rs": 84,
-   "score": 44,
+   "rs": 85,
+   "score": 45,
    "stage": "2",
    "base_no": 9,
    "warnings": [
@@ -1322,8 +1322,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "PASS",
-      "finding": "FY to Dec 2025: operating cash flow US$145M vs net profit US$59M"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -1332,13 +1332,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count -2.1% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$168M, debt US$10M: net cash US$158M"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -1357,7 +1357,7 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "7W 12/10 2T",
    "next_earnings": null,
    "priority": 14
@@ -1524,8 +1524,8 @@
     "grade": "A"
    },
    "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales pass, but cautions on margins and code 33, earnings quality, surprises",
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails. Cautions: margins and code 33, surprises",
     "rows": [
      {
       "check": "Earnings",
@@ -1544,8 +1544,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Mar 2026: operating cash flow US$249M vs net profit US$122M. Receivables +53% vs sales +23%. Inventory +48% vs sales +23%"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -1554,13 +1554,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +0.4% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$74M, debt US$436M: net debt US$363M"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -1574,12 +1574,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 3
+    "cautions": 2
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "30W 73/1 6T",
    "next_earnings": null,
    "priority": 16
@@ -1623,7 +1623,7 @@
    },
    "checks": {
     "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: earnings quality",
+    "why": "Earnings and sales pass and nothing fails",
     "rows": [
      {
       "check": "Earnings",
@@ -1642,8 +1642,8 @@
      },
      {
       "check": "Earnings quality",
-      "result": "CAUTION",
-      "finding": "FY to Dec 2025: operating cash flow US$138M vs net profit US$59M. Inventory +108% vs sales +60%"
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
      },
      {
       "check": "Surprises",
@@ -1652,13 +1652,13 @@
      },
      {
       "check": "Supply and ownership",
-      "result": "PASS",
-      "finding": "Share count +3.1% a year over 3 yr"
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
      },
      {
       "check": "Balance sheet",
-      "result": "PASS",
-      "finding": "Cash US$414M, debt US$9M: net cash US$405M"
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
      },
      {
       "check": "Event risk",
@@ -1672,12 +1672,12 @@
      }
     ],
     "fails": 0,
-    "cautions": 1
+    "cautions": 0
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "footprint": "3W 12/4 2T",
    "next_earnings": null,
    "priority": 17
