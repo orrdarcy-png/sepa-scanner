@@ -1,61 +1,62 @@
 {
- "generated": "2026-12-31T09:22:47Z",
+ "generated": "2026-12-31T23:01:13Z",
  "stocks": [
   {
-   "code": "SILC",
-   "symbol": "SILC",
-   "name": "Silicom Ltd",
+   "code": "SLGL",
+   "symbol": "SLGL",
+   "name": "Sol-Gel Therapeutics Ltd.",
    "industry": "",
    "status": "Breaking out",
-   "setup": "Power play",
-   "price": 49.24,
-   "pivot": 47.5,
-   "dist_pivot": 3.7,
-   "rs": 97,
-   "score": 81,
-   "stage": "1",
+   "setup": "VCP",
+   "price": 267.96,
+   "pivot": 263.295,
+   "dist_pivot": 1.8,
+   "rs": 99,
+   "score": 74,
+   "stage": "2",
    "base_no": 1,
    "warnings": [
-    "Extended 34% above the 50-day line"
+    "Climax-style run: +34% in 3 weeks, 7 of last 10 days up",
+    "Extended 91% above the 50-day line"
    ],
    "ff": {
     "data": true,
-    "eps": true,
-    "pass": true,
+    "eps": false,
+    "pass": false,
     "accel": true,
     "code33": false,
     "gap": true,
-    "edge": true
+    "edge": false
    },
    "gap": {
-    "days_ago": 15,
-    "pct": 6.6,
-    "vol_mult": 5.0,
+    "days_ago": 22,
+    "pct": 210.2,
+    "vol_mult": 63.5,
     "held": true
    },
    "buy": {
-    "trigger": 47.5,
-    "max": 49.875,
-    "grade": "A"
+    "trigger": 263.295,
+    "max": 276.4598,
+    "grade": "B"
    },
    "checks": {
-    "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails",
+    "verdict": "Fail",
+    "why": "Fails on earnings, sales, margins and code 33",
     "rows": [
      {
       "check": "Earnings",
-      "result": "PASS",
-      "finding": "Turned to profit from a loss. EPS vs a year earlier (quarterly): Jan 2026 from a loss, Apr 2026 from a loss, Jul 2026 from a loss, Oct 2026 from a loss"
+      "result": "FAIL",
+      "finding": "Latest EPS is a loss (-1.72). EPS vs a year earlier (quarterly): Aug 2025 +496%, Nov 2025 from a loss, Aug 2026 -127%, Nov 2026 from a loss"
      },
      {
       "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +71%"
+      "result": "FAIL",
+      "finding": "Sales flat or falling. Sales vs a year earlier (quarterly): Sep 2026 -90%"
      },
      {
       "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin -1.3% in Sep 2026 vs -17.9% in Sep 2025"
+      "result": "FAIL",
+      "finding": "Loss-making and not improving. Net margin -13712.2% in Sep 2026 vs -1485.5% in Sep 2025"
      },
      {
       "check": "Earnings quality",
@@ -65,7 +66,7 @@
      {
       "check": "Surprises",
       "result": "PASS",
-      "finding": "Last reports vs estimates: +8%, +31%, +33%, +200%"
+      "finding": "Last reports vs estimates: -372%, +54%, +51%, +17%"
      },
      {
       "check": "Supply and ownership",
@@ -88,70 +89,72 @@
       "finding": "Couldn't load recent SEC filings"
      }
     ],
-    "fails": 0,
+    "fails": 3,
     "cautions": 0
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "12W 65/16 8T",
+   "as_of": "2026-12-31",
+   "footprint": "4W 34/6 4T",
    "next_earnings": null,
    "priority": 1
   },
   {
-   "code": "CRWD",
-   "symbol": "CRWD",
-   "name": "CrowdStrike",
-   "industry": "Systems Software",
+   "code": "TLS",
+   "symbol": "TLS",
+   "name": "Telos Corporation",
+   "industry": "",
    "status": "Breaking out",
-   "setup": "VCP",
-   "price": 263.13,
-   "pivot": 262.9,
-   "dist_pivot": 0.1,
-   "rs": 95,
-   "score": 71,
+   "setup": "Power play",
+   "price": 12.25,
+   "pivot": 12.074,
+   "dist_pivot": 1.5,
+   "rs": 99,
+   "score": 70,
    "stage": "2",
-   "base_no": 3,
-   "warnings": [],
+   "base_no": 1,
+   "warnings": [
+    "Extended 47% above the 50-day line"
+   ],
    "ff": {
     "data": true,
-    "eps": true,
-    "pass": true,
+    "eps": false,
+    "pass": false,
     "accel": false,
     "code33": false,
     "gap": true,
-    "edge": true
+    "edge": false
    },
    "gap": {
-    "days_ago": 17,
-    "pct": 9.0,
-    "vol_mult": 2.3,
+    "days_ago": 36,
+    "pct": 26.3,
+    "vol_mult": 5.5,
     "held": true
    },
    "buy": {
-    "trigger": 262.9,
-    "max": 276.045,
-    "grade": "A"
+    "trigger": 12.074,
+    "max": 12.6777,
+    "grade": "B"
    },
    "checks": {
-    "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: margins and code 33",
+    "verdict": "Mixed",
+    "why": "Earnings and sales aren't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
-      "result": "PASS",
-      "finding": "Accelerating. EPS vs a year earlier (quarterly): Mar 2026 +8%, Jun 2026 +56%, Aug 2026 +35%, Nov 2026 +42%"
+      "result": "CAUTION",
+      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Mar 2026 from a loss, May 2026 from a loss, Aug 2026 from a loss, Nov 2026 0%"
      },
      {
       "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Oct 2026 +28%"
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +7%"
      },
      {
       "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Being squeezed. Net margin 0.4% in Jul 2026 vs 2.0% in Apr 2026"
+      "result": "PASS",
+      "finding": "Expanding. Net margin 8.0% in Sep 2026 vs -4.1% in Sep 2025"
      },
      {
       "check": "Earnings quality",
@@ -161,7 +164,7 @@
      {
       "check": "Surprises",
       "result": "PASS",
-      "finding": "Last reports vs estimates: +2%, +3%, +6%, +9%"
+      "finding": "Last reports vs estimates: +167%, +243%, +82%, +137%"
      },
      {
       "check": "Supply and ownership",
@@ -185,1054 +188,15 @@
      }
     ],
     "fails": 0,
-    "cautions": 1
+    "cautions": 2
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "11W 32/5 3T",
+   "as_of": "2026-12-31",
+   "footprint": null,
    "next_earnings": null,
    "priority": 2
-  },
-  {
-   "code": "GDYN",
-   "symbol": "GDYN",
-   "name": "Grid Dynamics Holdings, Inc.",
-   "industry": "",
-   "status": "Breaking out",
-   "setup": "Power play",
-   "price": 15.6,
-   "pivot": 15.26,
-   "dist_pivot": 2.2,
-   "rs": 98,
-   "score": 81,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": true,
-    "code33": false,
-    "gap": true,
-    "edge": true
-   },
-   "gap": {
-    "days_ago": 40,
-    "pct": 10.3,
-    "vol_mult": 8.7,
-    "held": true
-   },
-   "buy": {
-    "trigger": 15.26,
-    "max": 16.023,
-    "grade": "A"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales aren't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Mar 2026 -17%, Apr 2026 -18%, Jul 2026 +10%, Oct 2026 +100%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +10%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 5.4% in Sep 2026 vs 1.1% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +9%, +8%, +4%, +38%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 2
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": null,
-   "next_earnings": null,
-   "priority": 3
-  },
-  {
-   "code": "PD",
-   "symbol": "PD",
-   "name": "PagerDuty, Inc.",
-   "industry": "",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 17.23,
-   "pivot": 17.2,
-   "dist_pivot": 0.2,
-   "rs": 95,
-   "score": 65,
-   "stage": "2",
-   "base_no": 2,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": true,
-    "edge": true
-   },
-   "gap": {
-    "days_ago": 16,
-    "pct": 15.2,
-    "vol_mult": 2.0,
-    "held": true
-   },
-   "buy": {
-    "trigger": 17.2,
-    "max": 18.06,
-    "grade": "A"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales aren't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Mar 2026 +32%, May 2026 +33%, Aug 2026 +7%, Dec 2026 +32%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Jul 2026 +1%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Being squeezed. Net margin 6.3% in Jul 2026 vs 7.8% in Jul 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +16%, +29%, +4%, +26%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 3
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "8W 22/5 4T",
-   "next_earnings": null,
-   "priority": 4
-  },
-  {
-   "code": "VAC",
-   "symbol": "VAC",
-   "name": "Marriott Vacations Worldwide",
-   "industry": "Hotels, Resorts & Cruise Lines",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 127.65,
-   "pivot": 127.6054,
-   "dist_pivot": 0.0,
-   "rs": 95,
-   "score": 64,
-   "stage": "2",
-   "base_no": 4,
-   "warnings": [
-    "Late-stage base (\u2248 base 4): treat as a trade, sell into strength"
-   ],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": true,
-    "code33": false,
-    "gap": true,
-    "edge": true
-   },
-   "gap": {
-    "days_ago": 13,
-    "pct": 5.5,
-    "vol_mult": 3.2,
-    "held": true
-   },
-   "buy": {
-    "trigger": 127.6054,
-    "max": 133.9857,
-    "grade": "A"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales aren't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Feb 2026 0%, May 2026 -25%, Aug 2026 +18%, Nov 2026 +56%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +8%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 6.0% in Sep 2026 vs -0.2% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +9%, -27%, +15%, +2%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 2
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "20W 26/9 4T",
-   "next_earnings": null,
-   "priority": 5
-  },
-  {
-   "code": "RYZ",
-   "symbol": "RYZ",
-   "name": "Ryerson Holding Corporation",
-   "industry": "",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 28.71,
-   "pivot": 28.61,
-   "dist_pivot": 0.3,
-   "rs": 79,
-   "score": 56,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": true,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 28.61,
-    "max": 30.0405,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "Turned to profit from a loss. EPS vs a year earlier (quarterly): Feb 2026 from a loss, May 2026 from a loss, Jul 2026 +550%, Oct 2026 from a loss"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +88%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 1.5% in Sep 2026 vs -1.3% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: -55%, +5%, +21%, +33%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 0
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "8W 24/5 4T",
-   "next_earnings": null,
-   "priority": 6
-  },
-  {
-   "code": "SGRY",
-   "symbol": "SGRY",
-   "name": "Surgery Partners, Inc.",
-   "industry": "",
-   "status": "Breaking out",
-   "setup": "Power play",
-   "price": 27.69,
-   "pivot": 27.225,
-   "dist_pivot": 1.7,
-   "rs": 97,
-   "score": 73,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": true,
-    "code33": false,
-    "gap": true,
-    "edge": false
-   },
-   "gap": {
-    "days_ago": 34,
-    "pct": 11.3,
-    "vol_mult": 4.4,
-    "held": true
-   },
-   "buy": {
-    "trigger": 27.225,
-    "max": 28.5863,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on sales",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Mar 2026 -73%, May 2026 -175%, Aug 2026 -41%, Nov 2026 +23%"
-     },
-     {
-      "check": "Sales",
-      "result": "FAIL",
-      "finding": "Sales flat or falling. Sales vs a year earlier (quarterly): Sep 2026 -1%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Flat. Net margin -2.6% in Sep 2026 vs -2.8% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: -60%, +78%, +60%, +26%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 1,
-    "cautions": 2
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": null,
-   "next_earnings": null,
-   "priority": 7
-  },
-  {
-   "code": "HUM",
-   "symbol": "HUM",
-   "name": "Humana",
-   "industry": "Managed Health Care",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 445.49,
-   "pivot": 442.1681,
-   "dist_pivot": 0.8,
-   "rs": 94,
-   "score": 66,
-   "stage": "2",
-   "base_no": 3,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": true,
-    "edge": false
-   },
-   "gap": {
-    "days_ago": 55,
-    "pct": 16.4,
-    "vol_mult": 4.2,
-    "held": true
-   },
-   "buy": {
-    "trigger": 442.1681,
-    "max": 464.2765,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on earnings",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "FAIL",
-      "finding": "Latest EPS is a loss (-0.7). EPS vs a year earlier (quarterly): Feb 2026 from a loss, Apr 2026 -11%, Jul 2026 +21%, Nov 2026 -122%"
-     },
-     {
-      "check": "Sales",
-      "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +26%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Flat. Net margin 0.4% in Sep 2026 vs 0.6% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +1%, +1%, +9%, +30%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 1,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "6W 19/5 3T",
-   "next_earnings": null,
-   "priority": 8
-  },
-  {
-   "code": "BWLP",
-   "symbol": "BWLP",
-   "name": "BW LPG Limited",
-   "industry": "",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 24.41,
-   "pivot": 23.5,
-   "dist_pivot": 3.9,
-   "rs": 93,
-   "score": 64,
-   "stage": "2",
-   "base_no": 5,
-   "warnings": [
-    "Late-stage base (\u2248 base 5): treat as a trade, sell into strength"
-   ],
-   "ff": {
-    "data": true,
-    "eps": true,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 23.5,
-    "max": 24.675,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on sales",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "PASS",
-      "finding": "One period only. EPS vs a year earlier (quarterly): Sep 2026 +429%"
-     },
-     {
-      "check": "Sales",
-      "result": "FAIL",
-      "finding": "Sales flat or falling. Sales vs a year earlier (quarterly): Jun 2026 -3%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 11.9% in Jun 2026 vs 3.3% in Jun 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "n/a",
-      "finding": "No estimate history from Yahoo (guidance and revisions need a person)"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 1,
-    "cautions": 0
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "11W 23/3 3T",
-   "next_earnings": null,
-   "priority": 9
-  },
-  {
-   "code": "SXC",
-   "symbol": "SXC",
-   "name": "SunCoke Energy, Inc.",
-   "industry": "",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 11.25,
-   "pivot": 11.04,
-   "dist_pivot": 1.9,
-   "rs": 93,
-   "score": 59,
-   "stage": "2",
-   "base_no": 3,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 11.04,
-    "max": 11.592,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on earnings, sales",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "FAIL",
-      "finding": "EPS is falling. EPS vs a year earlier (quarterly): Feb 2026 -137%, Apr 2026 -90%, Jul 2026 +129%, Oct 2026 -25%"
-     },
-     {
-      "check": "Sales",
-      "result": "FAIL",
-      "finding": "Sales flat or falling. Sales vs a year earlier (quarterly): Sep 2026 0%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Flat. Net margin 4.5% in Sep 2026 vs 4.6% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: -208%, -81%, +99%, +145%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 2,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "8W 19/2 4T",
-   "next_earnings": null,
-   "priority": 10
-  },
-  {
-   "code": "CTAS",
-   "symbol": "CTAS",
-   "name": "Cintas",
-   "industry": "Diversified Support Services",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 231.82,
-   "pivot": 230.49,
-   "dist_pivot": 0.6,
-   "rs": 83,
-   "score": 48,
-   "stage": "2",
-   "base_no": 1,
-   "warnings": [
-    "Heaviest volume in 6 months came on a down day recently"
-   ],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 230.49,
-    "max": 242.0145,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales aren't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Mar 2026 +10%, Jul 2026 +16%, Sep 2026 +13%, Dec 2026 +16%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): May 2026 +9%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "CAUTION",
-      "finding": "Flat. Net margin 17.6% in May 2026 vs 17.7% in Feb 2026"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: 0%, +2%, 0%, +3%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 3
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "7W 8/7 2T",
-   "next_earnings": null,
-   "priority": 11
-  },
-  {
-   "code": "MMM",
-   "symbol": "MMM",
-   "name": "3M",
-   "industry": "Industrial Conglomerates",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 190.66,
-   "pivot": 189.37,
-   "dist_pivot": 0.7,
-   "rs": 78,
-   "score": 48,
-   "stage": "2",
-   "base_no": 2,
-   "warnings": [],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": true,
-    "edge": false
-   },
-   "gap": {
-    "days_ago": 37,
-    "pct": 8.8,
-    "vol_mult": 2.9,
-    "held": true
-   },
-   "buy": {
-    "trigger": 189.37,
-    "max": 198.8385,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Mixed",
-    "why": "Earnings and sales aren't strong enough yet",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "CAUTION",
-      "finding": "Growth under 25%. EPS vs a year earlier (quarterly): Jan 2026 +9%, Apr 2026 +14%, Jul 2026 +11%, Oct 2026 +12%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +1%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 20.9% in Sep 2026 vs 12.8% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +2%, +8%, +7%, +3%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 0,
-    "cautions": 2
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "7W 10/10 2T",
-   "next_earnings": null,
-   "priority": 12
-  },
-  {
-   "code": "HCSG",
-   "symbol": "HCSG",
-   "name": "Healthcare Services Group, Inc.",
-   "industry": "Environmental & Facilities Services",
-   "status": "Breaking out",
-   "setup": "VCP",
-   "price": 26.64,
-   "pivot": 26.62,
-   "dist_pivot": 0.1,
-   "rs": 85,
-   "score": 45,
-   "stage": "2",
-   "base_no": 9,
-   "warnings": [
-    "Late-stage base (\u2248 base 9): treat as a trade, sell into strength"
-   ],
-   "ff": {
-    "data": true,
-    "eps": false,
-    "pass": false,
-    "accel": false,
-    "code33": false,
-    "gap": false,
-    "edge": false
-   },
-   "gap": null,
-   "buy": {
-    "trigger": 26.62,
-    "max": 27.951,
-    "grade": "B"
-   },
-   "checks": {
-    "verdict": "Fail",
-    "why": "Fails on earnings, margins and code 33",
-    "rows": [
-     {
-      "check": "Earnings",
-      "result": "FAIL",
-      "finding": "EPS is falling. EPS vs a year earlier (quarterly): Feb 2026 +175%, Apr 2026 +61%, Jul 2026 from a loss, Oct 2026 -39%"
-     },
-     {
-      "check": "Sales",
-      "result": "CAUTION",
-      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +3%"
-     },
-     {
-      "check": "Margins and Code 33",
-      "result": "FAIL",
-      "finding": "Being squeezed. Net margin 5.2% in Sep 2026 vs 9.3% in Sep 2025"
-     },
-     {
-      "check": "Earnings quality",
-      "result": "n/a",
-      "finding": "No cash flow statement from Yahoo"
-     },
-     {
-      "check": "Surprises",
-      "result": "PASS",
-      "finding": "Last reports vs estimates: +96%, +72%, +42%, +51%"
-     },
-     {
-      "check": "Supply and ownership",
-      "result": "n/a",
-      "finding": "No share count, ownership or insider data from Yahoo"
-     },
-     {
-      "check": "Balance sheet",
-      "result": "n/a",
-      "finding": "No balance sheet from Yahoo"
-     },
-     {
-      "check": "Event risk",
-      "result": "n/a",
-      "finding": "No next results date from Yahoo"
-     },
-     {
-      "check": "Filings",
-      "result": "n/a",
-      "finding": "Couldn't load recent SEC filings"
-     }
-    ],
-    "fails": 2,
-    "cautions": 1
-   },
-   "news": null,
-   "market": "US",
-   "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "7W 12/10 2T",
-   "next_earnings": null,
-   "priority": 13
   },
   {
    "code": "FDC",
@@ -1358,26 +322,23 @@
    "as_of": "2026-12-31",
    "footprint": "13W 19/8 6T",
    "next_earnings": null,
-   "priority": 14
+   "priority": 3
   },
   {
-   "code": "MOD",
-   "symbol": "MOD",
-   "name": "Modexus Solutions, Inc.",
-   "industry": "",
+   "code": "REGN",
+   "symbol": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "industry": "Biotechnology",
    "status": "Buy-ready",
-   "setup": "Power play",
-   "price": 253.77,
-   "pivot": 254.36,
-   "dist_pivot": -0.2,
-   "rs": 89,
-   "score": 80,
-   "stage": "1",
-   "base_no": 1,
-   "warnings": [
-    "Climax-style run: +34% in 3 weeks, 7 of last 10 days up",
-    "Extended 52% above the 50-day line"
-   ],
+   "setup": "VCP",
+   "price": 1026.73,
+   "pivot": 1055.05,
+   "dist_pivot": -2.7,
+   "rs": 91,
+   "score": 77,
+   "stage": "2",
+   "base_no": 2,
+   "warnings": [],
    "ff": {
     "data": true,
     "eps": true,
@@ -1388,34 +349,34 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 13,
-    "pct": 23.7,
-    "vol_mult": 13.1,
+    "days_ago": 42,
+    "pct": 6.2,
+    "vol_mult": 4.2,
     "held": true
    },
    "buy": {
-    "trigger": 254.36,
-    "max": 267.078,
+    "trigger": 1055.05,
+    "max": 1107.8026,
     "grade": "A"
    },
    "checks": {
-    "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails. Cautions: margins and code 33, surprises",
+    "verdict": "Mixed",
+    "why": "Earnings isn't strong enough yet",
     "rows": [
      {
       "check": "Earnings",
-      "result": "PASS",
-      "finding": "EPS vs a year earlier (quarterly): Feb 2026 +29%, May 2026 +53%, Jul 2026 +44%, Nov 2026 +27%"
+      "result": "CAUTION",
+      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Jan 2026 -5%, Apr 2026 +15%, Jul 2026 +11%, Oct 2026 +70%"
      },
      {
       "check": "Sales",
       "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +35%"
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +36%"
      },
      {
       "check": "Margins and Code 33",
       "result": "CAUTION",
-      "finding": "Being squeezed. Net margin 3.0% in Sep 2026 vs 6.0% in Sep 2025"
+      "finding": "Flat. Net margin 38.1% in Sep 2026 vs 38.9% in Sep 2025"
      },
      {
       "check": "Earnings quality",
@@ -1424,8 +385,8 @@
      },
      {
       "check": "Surprises",
-      "result": "CAUTION",
-      "finding": "Missed estimates last report. Last reports vs estimates: +20%, +10%, +20%, -11%"
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +6%, +6%, +40%, +24%"
      },
      {
       "check": "Supply and ownership",
@@ -1454,28 +415,26 @@
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "30W 73/1 6T",
+   "as_of": "2026-12-31",
+   "footprint": "3W 7/3 2T",
    "next_earnings": null,
-   "priority": 15
+   "priority": 4
   },
   {
-   "code": "KNSA",
-   "symbol": "KNSA",
-   "name": "Kiniksa Pharmaceuticals International, plc",
-   "industry": "",
+   "code": "CRWD",
+   "symbol": "CRWD",
+   "name": "CrowdStrike",
+   "industry": "Systems Software",
    "status": "Buy-ready",
-   "setup": "VCP",
-   "price": 105.5,
-   "pivot": 107.105,
-   "dist_pivot": -1.5,
-   "rs": 97,
-   "score": 77,
+   "setup": "cheat (3-C)",
+   "price": 269.57,
+   "pivot": 280.66,
+   "dist_pivot": -4.0,
+   "rs": 96,
+   "score": 69,
    "stage": "2",
-   "base_no": 12,
-   "warnings": [
-    "Late-stage base (\u2248 base 12): treat as a trade, sell into strength"
-   ],
+   "base_no": 3,
+   "warnings": [],
    "ff": {
     "data": true,
     "eps": true,
@@ -1486,34 +445,34 @@
     "edge": true
    },
    "gap": {
-    "days_ago": 43,
-    "pct": 16.5,
-    "vol_mult": 4.0,
+    "days_ago": 19,
+    "pct": 9.0,
+    "vol_mult": 2.3,
     "held": true
    },
    "buy": {
-    "trigger": 107.105,
-    "max": 112.4603,
+    "trigger": 280.66,
+    "max": 294.693,
     "grade": "A"
    },
    "checks": {
     "verdict": "Pass",
-    "why": "Earnings and sales pass and nothing fails",
+    "why": "Earnings and sales pass and nothing fails. Cautions: margins and code 33",
     "rows": [
      {
       "check": "Earnings",
       "result": "PASS",
-      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 from a loss, Apr 2026 +146%, Jul 2026 +30%, Oct 2026 +144%"
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Mar 2026 +8%, Jun 2026 +56%, Aug 2026 +35%, Nov 2026 +42%"
      },
      {
       "check": "Sales",
       "result": "PASS",
-      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +58%"
+      "finding": "Sales vs a year earlier (quarterly): Oct 2026 +28%"
      },
      {
       "check": "Margins and Code 33",
-      "result": "PASS",
-      "finding": "Expanding. Net margin 16.6% in Sep 2026 vs 10.2% in Sep 2025"
+      "result": "CAUTION",
+      "finding": "Being squeezed. Net margin 0.4% in Jul 2026 vs 2.0% in Apr 2026"
      },
      {
       "check": "Earnings quality",
@@ -1523,7 +482,7 @@
      {
       "check": "Surprises",
       "result": "PASS",
-      "finding": "Last reports vs estimates: -57%, +69%, +5%, +79%"
+      "finding": "Last reports vs estimates: +2%, +3%, +6%, +9%"
      },
      {
       "check": "Supply and ownership",
@@ -1547,15 +506,111 @@
      }
     ],
     "fails": 0,
+    "cautions": 1
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "12W 32/20 2T",
+   "next_earnings": null,
+   "priority": 5
+  },
+  {
+   "code": "LNG",
+   "symbol": "LNG",
+   "name": "Cheniere Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 311.78,
+   "pivot": 321.0,
+   "dist_pivot": -2.9,
+   "rs": 86,
+   "score": 63,
+   "stage": "2",
+   "base_no": 2,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 43,
+    "pct": 5.5,
+    "vol_mult": 2.5,
+    "held": true
+   },
+   "buy": {
+    "trigger": 321.0,
+    "max": 337.05,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Fail",
+    "why": "Fails on margins and code 33",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "EPS vs a year earlier (quarterly): Feb 2026 +2%, May 2026 +148%, Aug 2026 +61%, Oct 2026 +37%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +39%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "FAIL",
+      "finding": "Being squeezed. Net margin 19.0% in Sep 2026 vs 23.6% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "FAIL",
+      "finding": "Missed estimates last report. Last reports vs estimates: -33%, +95%, -4%, -23%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 2,
     "cautions": 0
    },
    "news": null,
    "market": "US",
    "currency": "US$",
-   "as_of": "2026-12-30",
-   "footprint": "3W 12/4 2T",
+   "as_of": "2026-12-31",
+   "footprint": "8W 17/9 3T",
    "next_earnings": null,
-   "priority": 16
+   "priority": 6
   },
   {
    "code": "GMD",
@@ -1681,7 +736,103 @@
    "as_of": "2026-12-31",
    "footprint": "18W 34/11 2T",
    "next_earnings": "2025-07-16",
-   "priority": 17
+   "priority": 7
+  },
+  {
+   "code": "CPAY",
+   "symbol": "CPAY",
+   "name": "Corpay",
+   "industry": "Transaction & Payment Processing Services",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 461.87,
+   "pivot": 477.07,
+   "dist_pivot": -3.2,
+   "rs": 90,
+   "score": 60,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 38,
+    "pct": 8.6,
+    "vol_mult": 3.8,
+    "held": true
+   },
+   "buy": {
+    "trigger": 477.07,
+    "max": 500.9235,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Mixed",
+    "why": "Sales isn't strong enough yet",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "EPS vs a year earlier (quarterly): Feb 2026 +13%, May 2026 +29%, Aug 2026 +36%, Nov 2026 +32%"
+     },
+     {
+      "check": "Sales",
+      "result": "CAUTION",
+      "finding": "Growth under 20%. Sales vs a year earlier (quarterly): Sep 2026 +18%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 27.4% in Sep 2026 vs 23.7% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +2%, +6%, +6%, +5%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 1
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "8W 11/5 4T",
+   "next_earnings": null,
+   "priority": 8
   },
   {
    "code": "DDR",
@@ -1807,7 +958,103 @@
    "as_of": "2026-12-31",
    "footprint": "11W 20/7 2T",
    "next_earnings": "2025-08-28",
-   "priority": 18
+   "priority": 9
+  },
+  {
+   "code": "SIGI",
+   "symbol": "SIGI",
+   "name": "Selective Insurance Group",
+   "industry": "Property & Casualty Insurance",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 102.44,
+   "pivot": 103.72,
+   "dist_pivot": -1.2,
+   "rs": 81,
+   "score": 58,
+   "stage": "2",
+   "base_no": 1,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": false,
+    "accel": false,
+    "code33": false,
+    "gap": true,
+    "edge": true
+   },
+   "gap": {
+    "days_ago": 47,
+    "pct": 6.9,
+    "vol_mult": 4.0,
+    "held": true
+   },
+   "buy": {
+    "trigger": 103.72,
+    "max": 108.906,
+    "grade": "A"
+   },
+   "checks": {
+    "verdict": "Fail",
+    "why": "Fails on sales",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "EPS vs a year earlier (quarterly): Jan 2026 +59%, Apr 2026 -4%, Jul 2026 +49%, Oct 2026 +35%"
+     },
+     {
+      "check": "Sales",
+      "result": "FAIL",
+      "finding": "Sales flat or falling. Sales vs a year earlier (quarterly): Sep 2026 -2%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 9.7% in Sep 2026 vs 8.5% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +18%, -7%, +17%, +23%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 0
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "3W 8/2 2T",
+   "next_earnings": null,
+   "priority": 10
   },
   {
    "code": "SHV",
@@ -1933,7 +1180,375 @@
    "as_of": "2026-12-31",
    "footprint": "16W 26/3 6T",
    "next_earnings": null,
-   "priority": 19
+   "priority": 11
+  },
+  {
+   "code": "SN",
+   "symbol": "SN",
+   "name": "SharkNinja",
+   "industry": "Household Appliances",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 239.71,
+   "pivot": 251.0,
+   "dist_pivot": -4.5,
+   "rs": 96,
+   "score": 71,
+   "stage": "2",
+   "base_no": 4,
+   "warnings": [
+    "Late-stage base (\u2248 base 4): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": true,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 251.0,
+    "max": 263.55,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Feb 2026 +38%, May 2026 +25%, Aug 2026 +30%, Nov 2026 +56%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +21%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 17.1% in Sep 2026 vs 11.6% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +7%, +7%, +12%, +23%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 0
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "3W 15/5 2T",
+   "next_earnings": null,
+   "priority": 12
+  },
+  {
+   "code": "TRMD",
+   "symbol": "TRMD",
+   "name": "TORM plc",
+   "industry": "",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 40.23,
+   "pivot": 40.87,
+   "dist_pivot": -1.6,
+   "rs": 94,
+   "score": 68,
+   "stage": "2",
+   "base_no": 6,
+   "warnings": [
+    "Late-stage base (\u2248 base 6): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 40.87,
+    "max": 42.9135,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "EPS vs a year earlier (quarterly): Feb 2026 +23%, May 2026 +121%, Aug 2026 +515%, Nov 2026 +112%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +46%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 39.9% in Sep 2026 vs 22.7% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: 0%, -5%, -16%, +11%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 0
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "8W 24/2 4T",
+   "next_earnings": null,
+   "priority": 13
+  },
+  {
+   "code": "LPG",
+   "symbol": "LPG",
+   "name": "Dorian LPG Ltd.",
+   "industry": "Oil & Gas Storage & Transportation",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 50.84,
+   "pivot": 51.74,
+   "dist_pivot": -1.7,
+   "rs": 93,
+   "score": 67,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 51.74,
+    "max": 54.327,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "EPS vs a year earlier (quarterly): Feb 2026 +158%, May 2026 +656%, Aug 2026 +833%, Nov 2026 +164%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +78%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 96.6% in Sep 2026 vs 44.6% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: -4%, +46%, +21%, +22%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 0
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "15W 27/3 4T",
+   "next_earnings": null,
+   "priority": 14
+  },
+  {
+   "code": "SLDE",
+   "symbol": "SLDE",
+   "name": "Slide Insurance Holdings, Inc.",
+   "industry": "",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 25.92,
+   "pivot": 27.14,
+   "dist_pivot": -4.5,
+   "rs": 89,
+   "score": 66,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 27.14,
+    "max": 28.497,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Fail",
+    "why": "Fails on margins and code 33",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Growth has more than halved. EPS vs a year earlier (quarterly): Jul 2026 +89%, Oct 2026 +38%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +36%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "FAIL",
+      "finding": "Being squeezed. Net margin 38.3% in Sep 2026 vs 41.8% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +40%, +18%, +24%, +30%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 1
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "9W 17/5 3T",
+   "next_earnings": null,
+   "priority": 15
   },
   {
    "code": "AMI",
@@ -2056,6 +1671,374 @@
    "as_of": "2026-12-31",
    "footprint": "14W 33/4 4T",
    "next_earnings": "2025-08-26",
+   "priority": 16
+  },
+  {
+   "code": "TGTX",
+   "symbol": "TGTX",
+   "name": "TG Therapeutics",
+   "industry": "Biotechnology",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 65.01,
+   "pivot": 66.67,
+   "dist_pivot": -2.5,
+   "rs": 94,
+   "score": 64,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [
+    "Heaviest volume in 6 months came on a down day recently"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 66.67,
+    "max": 70.0035,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Fail",
+    "why": "Fails on margins and code 33",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "CAUTION",
+      "finding": "Only the latest period is 25%+. EPS vs a year earlier (quarterly): Feb 2026 -7%, May 2026 +500%, Aug 2026 -71%, Nov 2026 +119%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +61%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "FAIL",
+      "finding": "Being squeezed. Net margin 21.3% in Sep 2026 vs 241.7% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: -58%, -35%, -89%, +36%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 1,
+    "cautions": 1
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "4W 15/6 2T",
+   "next_earnings": null,
+   "priority": 17
+  },
+  {
+   "code": "P",
+   "symbol": "P",
+   "name": "Everpure",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 136.02,
+   "pivot": 142.59,
+   "dist_pivot": -4.6,
+   "rs": 95,
+   "score": 63,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 142.59,
+    "max": 149.7195,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "EPS vs a year earlier (quarterly): Feb 2026 +53%, May 2026 +62%, Aug 2026 +63%, Nov 2026 +48%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Oct 2026 +51%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 6.3% in Jul 2026 vs 2.3% in Apr 2026"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +7%, +19%, +21%, +11%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 0
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "11W 46/6 6T",
+   "next_earnings": null,
+   "priority": 18
+  },
+  {
+   "code": "NUE",
+   "symbol": "NUE",
+   "name": "Nucor",
+   "industry": "Steel",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 273.97,
+   "pivot": 284.23,
+   "dist_pivot": -3.6,
+   "rs": 90,
+   "score": 63,
+   "stage": "2",
+   "base_no": 6,
+   "warnings": [
+    "Late-stage base (\u2248 base 6): treat as a trade, sell into strength"
+   ],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": false,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 284.23,
+    "max": 298.4415,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Jan 2026 +42%, Apr 2026 +320%, Jul 2026 +83%, Oct 2026 +120%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Sep 2026 +32%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "PASS",
+      "finding": "Expanding. Net margin 11.7% in Sep 2026 vs 7.1% in Sep 2025"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Roughly in line last report. Last reports vs estimates: -4%, +15%, +7%, 0%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 0
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "8W 18/4 4T",
+   "next_earnings": null,
+   "priority": 19
+  },
+  {
+   "code": "NTAP",
+   "symbol": "NTAP",
+   "name": "NetApp",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "status": "Buy-ready",
+   "setup": "VCP",
+   "price": 202.35,
+   "pivot": 208.0,
+   "dist_pivot": -2.7,
+   "rs": 92,
+   "score": 62,
+   "stage": "2",
+   "base_no": 3,
+   "warnings": [],
+   "ff": {
+    "data": true,
+    "eps": true,
+    "pass": true,
+    "accel": true,
+    "code33": false,
+    "gap": false,
+    "edge": false
+   },
+   "gap": null,
+   "buy": {
+    "trigger": 208.0,
+    "max": 218.4,
+    "grade": "B"
+   },
+   "checks": {
+    "verdict": "Pass",
+    "why": "Earnings and sales pass and nothing fails. Cautions: margins and code 33",
+    "rows": [
+     {
+      "check": "Earnings",
+      "result": "PASS",
+      "finding": "Accelerating. EPS vs a year earlier (quarterly): Nov 2025 +10%, Feb 2026 +11%, May 2026 +26%, Nov 2026 +38%"
+     },
+     {
+      "check": "Sales",
+      "result": "PASS",
+      "finding": "Sales vs a year earlier (quarterly): Oct 2026 +35%"
+     },
+     {
+      "check": "Margins and Code 33",
+      "result": "CAUTION",
+      "finding": "Being squeezed. Net margin 18.5% in Jul 2026 vs 20.7% in Apr 2026"
+     },
+     {
+      "check": "Earnings quality",
+      "result": "n/a",
+      "finding": "No cash flow statement from Yahoo"
+     },
+     {
+      "check": "Surprises",
+      "result": "PASS",
+      "finding": "Last reports vs estimates: +9%, +3%, +7%, +9%"
+     },
+     {
+      "check": "Supply and ownership",
+      "result": "n/a",
+      "finding": "No share count, ownership or insider data from Yahoo"
+     },
+     {
+      "check": "Balance sheet",
+      "result": "n/a",
+      "finding": "No balance sheet from Yahoo"
+     },
+     {
+      "check": "Event risk",
+      "result": "n/a",
+      "finding": "No next results date from Yahoo"
+     },
+     {
+      "check": "Filings",
+      "result": "n/a",
+      "finding": "Couldn't load recent SEC filings"
+     }
+    ],
+    "fails": 0,
+    "cautions": 1
+   },
+   "news": null,
+   "market": "US",
+   "currency": "US$",
+   "as_of": "2026-12-31",
+   "footprint": "11W 36/4 5T",
+   "next_earnings": null,
    "priority": 20
   },
   {
