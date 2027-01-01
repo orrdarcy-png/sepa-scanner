@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T23:01:13Z",
+ "generated": "2027-01-01T12:45:28Z",
  "stocks": [
   {
    "code": "SLGL",
@@ -679,7 +679,7 @@
      {
       "check": "Supply and ownership",
       "result": "CAUTION",
-      "finding": "Share count +4.4% a year over 3 yr; institutions hold 65%; 2 insiders sold A$30M in 180 days (latest 2026-09-03), 0.19% of the company"
+      "finding": "Share count +4.4% a year over 3 yr; institutions hold 66%; 2 insiders sold A$30M in 180 days (latest 2026-09-03), 0.19% of the company"
      },
      {
       "check": "Balance sheet",
